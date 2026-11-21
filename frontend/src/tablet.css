@@ -1,0 +1,13 @@
+@media (min-width: 768px) and (max-width: 950px) {
+  header { padding-left: 16px; padding-right: 16px; gap: 12px; }
+  .brand { min-width: 175px; font-size: 17px; }
+  .brand small { font-size: 8px; }
+  header form { max-width: 220px; min-width: 0; }
+  header nav { gap: 9px; font-size: 12px; white-space: nowrap; }
+}
+
+.brand-logo { display: block; width: 42px; height: 42px; object-fit: contain; flex: none; }
+
+@media (max-width: 767px) {
+  .brand-logo { width: 38px; height: 38px; }
+}

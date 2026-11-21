@@ -1,0 +1,8 @@
+[
+  {
+    "username": "admin",
+    "password_hash": "$2b$12$/oPCikyd4IkNC34z6FKub.8qVR/sRaRe34dHmfqZK9chs7pEjU4j2",
+    "role": "admin",
+    "must_change_password": true
+  }
+]
