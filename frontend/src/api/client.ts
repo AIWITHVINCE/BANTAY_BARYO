@@ -19,6 +19,7 @@ export const api = {
   adminDashboard: (token: string) => request<{ total_projects: number; by_status: Record<string, number>; pending_concerns: number; total_allocated: number; total_spent: number }>("/admin/dashboard", { headers: adminHeaders(token) }),
   adminProjects: (token: string, query = "") => request<{ items: Project[]; total: number }>(`/admin/projects${query}`, { headers: adminHeaders(token) }),
   adminCreateProject: (token: string, payload: unknown) => request<Project>("/admin/projects", { method: "POST", headers: adminHeaders(token), body: JSON.stringify(payload) }),
+  adminAddUpdate: (token: string, id: string, payload: unknown) => request<Project>(`/admin/projects/${id}/updates`, { method: "POST", headers: adminHeaders(token), body: JSON.stringify(payload) }),
   adminEditProject: (token: string, id: string, payload: unknown) => request<Project>(`/admin/projects/${id}`, { method: "PUT", headers: adminHeaders(token), body: JSON.stringify(payload) }),
   adminArchiveProject: (token: string, id: string) => request<{ status: string }>(`/admin/projects/${id}`, { method: "DELETE", headers: adminHeaders(token) }),
   adminQueue: (token: string) => request<{ items: Concern[] }>("/admin/concerns/queue", { headers: adminHeaders(token) }),
