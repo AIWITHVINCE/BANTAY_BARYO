@@ -568,6 +568,70 @@ header nav a:hover{color:#176b68;transform:translateY(-1px)}
   }
 }
 
+/* Resident Android navigation: compact, evenly spaced, and free of the
+   oversized empty area around the bottom actions. */
+@media (max-width: 767px) {
+  .app:not(:has(.admin-layout)) .tabs {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 50;
+    width: 100%;
+    height: calc(64px + env(safe-area-inset-bottom));
+    min-height: 64px;
+    padding: 3px 4px env(safe-area-inset-bottom);
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 2px;
+    overflow: hidden;
+  }
+
+  /* Logged-in residents have four actions, so do not leave an empty fifth
+     column at the end of the navigation bar. */
+  .app:not(:has(.admin-layout)) .tabs:has(a[href="/projects"]) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .app:not(:has(.admin-layout)) .tabs > a,
+  .app:not(:has(.admin-layout)) .tabs > button {
+    width: 100%;
+    min-width: 0;
+    height: 57px;
+    min-height: 57px;
+    margin: 0;
+    padding: 3px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border: 0;
+    border-radius: 9px;
+    font-size: 17px;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .app:not(:has(.admin-layout)) .tabs span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: clamp(8px, 2.45vw, 10px);
+    line-height: 1.1;
+  }
+
+  .app:not(:has(.admin-layout)) main {
+    padding-bottom: calc(86px + env(safe-area-inset-bottom));
+  }
+
+  .app:not(:has(.admin-layout)) main:has(> .landing-intro) {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom));
+  }
+}
+
 /* Android phones use the real device width after the viewport meta tag is
    applied. Keep the landing photo and all page content inside that width. */
 @media (max-width: 767px) {
