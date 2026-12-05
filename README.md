@@ -26,6 +26,12 @@ The frontend proxies `/api` requests to `http://127.0.0.1:8000`, so keep the bac
 
 Implementation notes for the current work session are in [docs/2026-11-21-implementation-log.md](docs/2026-11-21-implementation-log.md).
 
+## Deploy on Netlify
+
+The root `netlify.toml` tells Netlify to build the Vite app from `frontend` and publish its `dist` directory. The frontend's rewrite rules let browser routes such as `/projects` and `/admin/login` open directly or refresh without returning a 404. They leave `/api` untouched.
+
+This deploy publishes the frontend only. Vite's local `/api` proxy does not run in a deployed site. To use live project data, submissions, or sign-in, the frontend needs a deployed FastAPI backend. Before exposing the backend publicly, replace the default demo credentials and allow the frontend's origin in the backend's CORS configuration. Set `VITE_API_URL` to the backend's public HTTPS API base (including `/api`) before redeploying the frontend.
+
 ## Admin module
 
 Open `/admin/login` after starting the frontend. The seeded demo account is `admin` with password `admin123`; the first login is marked for a password change. Admin sessions are bearer tokens held in memory, while admin credentials and the activity log are stored with locked atomic JSON writes in `backend/data/admins.json` and `backend/data/activity_log.json`. Projects, budgets, updates, and concerns use the same repository as the public API, so successful admin changes appear immediately on public pages.
