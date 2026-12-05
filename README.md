@@ -26,6 +26,12 @@ The frontend proxies `/api` requests to `http://127.0.0.1:8000`, so keep the bac
 
 Implementation notes for the current work session are in [docs/2026-11-21-implementation-log.md](docs/2026-11-21-implementation-log.md).
 
+## Netlify deployment
+
+Netlify builds the React app from `frontend` and publishes only the generated `frontend/dist` directory. Direct visits to React routes such as `/projects` load the app instead of returning a hosting 404.
+
+This deployment does not run the Python/FastAPI backend. Without a deployed API, features such as project and budget data, concern submissions, and sign-in do not work. Local development still uses the Vite proxy. To use a hosted backend, set `VITE_API_URL` to its `/api` base URL at frontend build time and allow the frontend origin in the API's CORS configuration.
+
 ## Admin module
 
 Open `/admin/login` after starting the frontend. The seeded demo account is `admin` with password `admin123`; the first login is marked for a password change. Admin sessions are bearer tokens held in memory, while admin credentials and the activity log are stored with locked atomic JSON writes in `backend/data/admins.json` and `backend/data/activity_log.json`. Projects, budgets, updates, and concerns use the same repository as the public API, so successful admin changes appear immediately on public pages.
