@@ -547,6 +547,222 @@ header nav a:hover{color:#176b68;transform:translateY(-1px)}
   }
 }
 
+/* Desktop design system: consistent rhythm and type across landing, resident,
+   and official workspace pages. */
+@media (min-width: 768px) {
+  .app {
+    --desktop-content: 1240px;
+    --desktop-gutter: clamp(32px, 5vw, 72px);
+    --desktop-gap: 22px;
+  }
+
+  .app header {
+    height: 78px;
+    min-height: 78px;
+    padding-inline: max(32px, calc((100vw - var(--desktop-content)) / 2));
+  }
+
+  .app header .brand {
+    font-size: 18px;
+    letter-spacing: -.02em;
+  }
+
+  .app header nav {
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .app header nav a,
+  .app header nav button {
+    min-height: 40px;
+    padding-inline: 10px;
+  }
+
+  .app main:not(:has(> .landing-intro)) {
+    width: min(100%, var(--desktop-content));
+    max-width: var(--desktop-content);
+    padding: 58px var(--desktop-gutter) 110px;
+  }
+
+  .app main:has(> .landing-intro) {
+    padding-bottom: 110px;
+  }
+
+  .app .page-title {
+    margin-bottom: 42px;
+  }
+
+  .app .page-title h1,
+  .app .detail-hero h1,
+  .app .form-card h1,
+  .app .about h1 {
+    margin: 12px 0 16px;
+    font-size: clamp(42px, 4.2vw, 60px);
+    line-height: 1.04;
+    letter-spacing: -.045em;
+  }
+
+  .app .page-title p,
+  .app .detail-hero p,
+  .app .about > p {
+    max-width: 62ch;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  .app .section-heading {
+    margin: 72px 0 26px;
+    gap: 24px;
+  }
+
+  .app .section-heading h2 {
+    margin: 7px 0 9px;
+    font-size: clamp(28px, 2.5vw, 36px);
+    line-height: 1.15;
+    letter-spacing: -.035em;
+  }
+
+  .app .section-heading p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .app .grid,
+  .app .concerns,
+  .app .about-grid,
+  .app .how-steps {
+    gap: var(--desktop-gap);
+  }
+
+  .app .card,
+  .app .project-card,
+  .app .concern,
+  .app .stat {
+    padding: 24px;
+    border-radius: 20px;
+  }
+
+  .app .project-card h3,
+  .app .concern h3 {
+    margin: 15px 0 8px;
+    font-size: 19px;
+    line-height: 1.35;
+  }
+
+  .app .project-card p,
+  .app .concern p,
+  .app .about-grid p,
+  .app .how-step p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .app .button,
+  .app button:not(.nav-link-button),
+  .app .chip {
+    min-height: 44px;
+    font-size: 13px;
+  }
+
+  .app .button {
+    padding: 12px 19px;
+  }
+
+  .app .chip {
+    padding: 9px 15px;
+  }
+
+  .app label {
+    margin: 21px 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .app label input,
+  .app label textarea,
+  .app label select,
+  .app .wide-search {
+    min-height: 46px;
+    padding: 12px 14px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .app .detail-hero {
+    padding: 32px 0 54px;
+  }
+
+  .app .detail-grid {
+    gap: 26px;
+  }
+
+  .app .form-card {
+    max-width: 620px;
+    padding: 32px;
+  }
+
+  .app .organization,
+  .app .how-it-works {
+    margin-top: 82px;
+  }
+
+  .app .org-chart {
+    padding: 36px 42px;
+  }
+
+  .app:has(.admin-layout) .admin-content {
+    max-width: 1280px;
+    padding: 58px 56px 100px;
+  }
+
+  .app:has(.admin-layout) .admin-layout .page-title {
+    margin-bottom: 38px;
+  }
+
+  .app:has(.admin-layout) .admin-layout .page-title h1 {
+    margin: 10px 0 12px;
+    font-size: clamp(42px, 4vw, 56px);
+    line-height: 1.05;
+  }
+
+  .app:has(.admin-layout) .admin-layout .page-title p {
+    max-width: 65ch;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .app:has(.admin-layout) .admin-stats {
+    gap: 16px;
+  }
+
+  .app:has(.admin-layout) .admin-stats .stat {
+    min-height: 116px;
+    padding: 22px;
+  }
+
+  .app:has(.admin-layout) .admin-stats .stat strong {
+    margin-top: 14px;
+    font-size: 30px;
+  }
+
+  .app:has(.admin-layout) .admin-list,
+  .app:has(.admin-layout) .admin-form {
+    padding: 22px 26px;
+  }
+
+  .app:has(.admin-layout) .admin-row {
+    min-height: 68px;
+    padding: 18px 0;
+  }
+
+  .app:has(.admin-layout) .admin-actions {
+    gap: 14px;
+    margin-top: 28px;
+  }
+}
+
 @media (min-width: 768px) {
   .app:has(.admin-layout) .concern-workspace {
     display: grid;
