@@ -51,6 +51,47 @@ function Shell({ children }: { children: React.ReactNode }) {
     };
   }, [location.pathname]);
   useEffect(() => {
+    const app = document.querySelector<HTMLElement>(".app");
+    if (!app || !window.matchMedia("(min-width: 768px)").matches) return;
+    const revealItems = Array.from(document.querySelectorAll<HTMLElement>("main > *, main .card, main .stat, main .project-card, main .concern"));
+    revealItems.forEach(item => item.classList.add("desktop-reveal"));
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => entry.target.classList.toggle("is-visible", entry.isIntersecting)), { threshold: .12, rootMargin: "0px 0px -8% 0px" });
+    revealItems.forEach(item => observer.observe(item));
+    let activeMagnetic: HTMLElement | undefined;
+    let activeCard: HTMLElement | undefined;
+    const reset = (element?: HTMLElement) => {
+      element?.style.setProperty("--mag-x", "0px");
+      element?.style.setProperty("--mag-y", "0px");
+      element?.style.setProperty("--tilt-x", "0deg");
+      element?.style.setProperty("--tilt-y", "0deg");
+    };
+    const move = (event: PointerEvent) => {
+      app.style.setProperty("--cursor-x", `${event.clientX}px`);
+      app.style.setProperty("--cursor-y", `${event.clientY}px`);
+      const target = event.target as HTMLElement;
+      const magnetic = target.closest<HTMLElement>(".button, button:not(.nav-link-button), .chip");
+      if (magnetic) {
+        const bounds = magnetic.getBoundingClientRect();
+        magnetic.style.setProperty("--mag-x", `${(event.clientX - (bounds.left + bounds.width / 2)) * .16}px`);
+        magnetic.style.setProperty("--mag-y", `${(event.clientY - (bounds.top + bounds.height / 2)) * .16}px`);
+        if (activeMagnetic && activeMagnetic !== magnetic) reset(activeMagnetic);
+        activeMagnetic = magnetic;
+      }
+      const card = target.closest<HTMLElement>(".project-card, .concern, .about-grid > .card, .how-step, .admin-stats .stat");
+      if (card) {
+        const bounds = card.getBoundingClientRect();
+        card.style.setProperty("--tilt-x", `${((event.clientY - bounds.top) / bounds.height - .5) * -5}deg`);
+        card.style.setProperty("--tilt-y", `${((event.clientX - bounds.left) / bounds.width - .5) * 5}deg`);
+        if (activeCard && activeCard !== card) reset(activeCard);
+        activeCard = card;
+      }
+    };
+    const leave = () => { reset(activeMagnetic); reset(activeCard); activeMagnetic = undefined; activeCard = undefined; };
+    app.addEventListener("pointermove", move);
+    app.addEventListener("pointerleave", leave);
+    return () => { observer.disconnect(); revealItems.forEach(item => item.classList.remove("desktop-reveal", "is-visible")); app.removeEventListener("pointermove", move); app.removeEventListener("pointerleave", leave); leave(); };
+  }, [location.pathname]);
+  useEffect(() => {
     const token = localStorage.getItem("bantay-citizen-token");
     if (!token) return;
     void api.citizenMe(token).then(profile => {

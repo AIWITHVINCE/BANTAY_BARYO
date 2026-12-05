@@ -632,6 +632,110 @@ header nav a:hover{color:#176b68;transform:translateY(-1px)}
   }
 }
 
+/* Desktop interaction layer: a restrained gold spotlight, magnetic controls,
+   card tilt, and reveal motion make the interface feel responsive without
+   changing the touch layout. */
+@media (min-width: 768px) {
+  .app {
+    --cursor-x: 50vw;
+    --cursor-y: 18vh;
+    position: relative;
+    isolation: isolate;
+  }
+
+  .app::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(260px circle at var(--cursor-x) var(--cursor-y), rgba(246, 196, 83, .14), transparent 72%);
+    transition: background .12s ease-out;
+  }
+
+  .app .button,
+  .app button:not(.nav-link-button),
+  .app .chip {
+    --mag-x: 0px;
+    --mag-y: 0px;
+    transform: translate3d(var(--mag-x), var(--mag-y), 0);
+    transition: transform .22s cubic-bezier(.2, .75, .25, 1), box-shadow .22s ease, background-color .22s ease, border-color .22s ease;
+    will-change: transform;
+  }
+
+  .app .button:hover,
+  .app button:not(.nav-link-button):hover,
+  .app .chip:hover {
+    transform: translate3d(var(--mag-x), var(--mag-y), 0) translateY(-2px);
+  }
+
+  .app .project-card,
+  .app .concern,
+  .app .about-grid > .card,
+  .app .how-step,
+  .app .admin-stats .stat {
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(0);
+    transform-style: preserve-3d;
+    transition: transform .24s cubic-bezier(.2, .75, .25, 1), box-shadow .24s ease, border-color .24s ease;
+    will-change: transform;
+  }
+
+  .app .project-card:hover,
+  .app .concern:hover,
+  .app .about-grid > .card:hover,
+  .app .how-step:hover,
+  .app .admin-stats .stat:hover {
+    transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-5px);
+  }
+
+  .app .desktop-reveal {
+    --reveal-y: 22px;
+    opacity: 0;
+    transform: translateY(var(--reveal-y));
+    transition: opacity .65s ease, transform .65s cubic-bezier(.2, .75, .25, 1);
+  }
+
+  .app .desktop-reveal.is-visible {
+    opacity: 1;
+    --reveal-y: 0px;
+  }
+
+  .app .desktop-reveal.project-card,
+  .app .desktop-reveal.concern,
+  .app .about-grid > .desktop-reveal,
+  .app .desktop-reveal.how-step,
+  .app .desktop-reveal.stat {
+    transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--reveal-y));
+  }
+
+  .app .desktop-reveal.project-card:hover,
+  .app .desktop-reveal.concern:hover,
+  .app .about-grid > .desktop-reveal:hover,
+  .app .desktop-reveal.how-step:hover,
+  .app .desktop-reveal.stat:hover {
+    transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(calc(var(--reveal-y) - 5px));
+  }
+
+  .app .desktop-reveal:nth-child(2) { transition-delay: .06s; }
+  .app .desktop-reveal:nth-child(3) { transition-delay: .12s; }
+  .app .desktop-reveal:nth-child(4) { transition-delay: .18s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app::before { display: none; }
+  .app .desktop-reveal { opacity: 1; transform: none; transition: none; }
+  .app .button,
+  .app button:not(.nav-link-button),
+  .app .chip,
+  .app .project-card,
+  .app .concern,
+  .app .about-grid > .card,
+  .app .how-step,
+  .app .admin-stats .stat { transform: none; transition: none; }
+}
+
 /* Android phones use the real device width after the viewport meta tag is
    applied. Keep the landing photo and all page content inside that width. */
 @media (max-width: 767px) {
