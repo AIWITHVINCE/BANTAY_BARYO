@@ -134,3 +134,4 @@ header nav a:hover{color:#176b68;transform:translateY(-1px)}
 .app:has(.admin-layout.admin-dark) .admin-row,.app:has(.admin-layout.admin-dark) .admin-brand { border-color: #31514e; }
 .app:has(.admin-layout.admin-dark) .admin-nav strong,.app:has(.admin-layout.admin-dark) .admin-brand small,.app:has(.admin-layout.admin-dark) .admin-row small,.app:has(.admin-layout.admin-dark) .admin-row time,.app:has(.admin-layout.admin-dark) .admin-form>p,.app:has(.admin-layout.admin-dark) .admin-empty { color: #b7c8c0; }
 .app.dark .admin-login-wrap { background: transparent; }
+.project-welcome { width: auto; margin: 0 0 28px; padding: 0; border: 0; background: transparent; color: #f6f1e8; font: 600 clamp(18px, 2vw, 22px)/1.45 "DM Sans", sans-serif; letter-spacing: -.015em; }@media(max-width:767px) { .project-welcome { margin-bottom: 22px; font-size: 18px; } }
