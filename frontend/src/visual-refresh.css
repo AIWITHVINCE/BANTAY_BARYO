@@ -255,3 +255,152 @@ header nav a:hover{color:#176b68;transform:translateY(-1px)}
   .app .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .app .budget-row{grid-template-columns:minmax(0,1fr) 68px}
 }
+
+/* Phone-first reflow: use the available width and let content wrap cleanly. */
+@media(max-width:767px){
+  html,body,#root,.app{width:100%;max-width:100%;overflow-x:clip}
+  .app main{width:100%;max-width:100%;padding:24px 16px calc(88px + env(safe-area-inset-bottom))}
+  .app main:has(>.landing-intro){padding:0 0 calc(78px + env(safe-area-inset-bottom))}
+  .app main :is(section,article,aside,div,form){min-width:0}
+  .app main :is(h1,h2,h3,p,small,strong,span,a,label){overflow-wrap:anywhere;word-break:normal;hyphens:auto}
+  .app header{width:100%;padding-inline:16px}
+  .app .brand{max-width:100%;white-space:normal;line-height:1.1}
+  .app .brand>span{min-width:0}
+  .app .page-title{margin-bottom:24px}
+  .app .page-title h1,.app .detail-hero h1,.app .tracker h1,.app .about h1{font-size:clamp(30px,8.8vw,40px);line-height:1.12;letter-spacing:-.035em}
+  .app .page-title p,.app .about>p,.app .detail-hero p{font-size:15px;line-height:1.65}
+  .app .section-heading{align-items:flex-start;gap:12px;margin:34px 0 16px}
+  .app .section-heading h2,.app .organization .section-heading h2{font-size:clamp(22px,6.4vw,27px);line-height:1.2}
+  .app .grid,.app .concerns,.app .about-grid,.app .how-steps{grid-template-columns:minmax(0,1fr);gap:12px}
+  .app .card,.app .project-card,.app .concern{min-width:0;padding:16px;border-radius:17px}
+  .app .project-card h3,.app .concern h3{font-size:17px;line-height:1.4;overflow-wrap:anywhere}
+  .app .project-card p,.app .concern p,.app .about-grid p{font-size:14px;line-height:1.6}
+  .app .list .project-card{grid-template-columns:minmax(0,1fr);gap:8px}
+  .app .card-top{align-items:flex-start;flex-wrap:wrap}
+  .app .category,.app .status,.app .concern-status{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  .app .concern{gap:11px}
+  .app .wide-search{width:100%;max-width:none;min-width:0;min-height:48px;font-size:16px}
+  .app .chips{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 1px 8px}
+  .app .result-count{margin-left:0}
+  .app .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .app .stat{min-width:0;padding:13px}
+  .app .stat strong{font-size:clamp(18px,5.5vw,23px);overflow-wrap:anywhere}
+  .app .hero{display:block;width:100%;min-height:clamp(500px,72svh,640px);padding:36px 20px 44px;border-radius:0 0 22px 22px;background-position:62% center}
+  .app main:has(>.landing-intro) .hero h1{max-width:13ch;font-size:clamp(33px,9vw,42px);line-height:1.08}
+  .app main:has(>.landing-intro) .hero p{max-width:36ch;font-size:15px;line-height:1.65}
+  .app main:has(>.landing-intro) .hero-actions{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:340px}
+  .app main:has(>.landing-intro) .hero-actions .button{min-width:0;padding:11px 8px}
+  .app main:has(>.landing-intro)>.landing-intro>.stats{width:calc(100% - 28px);grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:-20px auto 0;padding:0}
+  .app .detail-hero{padding:22px 0 28px}
+  .app .detail-hero .status{margin:8px 0 0;vertical-align:middle}
+  .app .detail-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .app .budget-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:16px}
+  .app .budget-overview>div{min-width:0}
+  .app .budget-overview strong{font-size:clamp(18px,5vw,23px);overflow-wrap:anywhere}
+  .app .budget-overview .donut{grid-column:1/-1;justify-self:center}
+  .app .budget-row{grid-template-columns:minmax(0,1fr) minmax(64px,84px);gap:8px;padding:14px 0}
+  .app .budget-row>strong{grid-column:2;grid-row:1/3;font-size:12px;overflow-wrap:anywhere}
+  .app .budget-row .bar{grid-column:1;min-width:0}
+  .app .tracker{padding:16px}
+  .app .stepper{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:20px 0}
+  .app .stepper span{min-width:0;padding:9px 6px;font-size:10px;line-height:1.3;overflow-wrap:anywhere}
+  .app .form-card{width:100%;max-width:none;margin:8px auto;padding:18px 16px}
+  .app .form-card h1{font-size:clamp(30px,8.5vw,38px)}
+  .app .form-card label{font-size:13px;line-height:1.45}
+  .app .form-card input,.app .form-card textarea,.app .form-card select{min-width:0;width:100%;font-size:16px}
+  .app .about-grid{margin-top:28px}
+  .app .org-chart{padding:18px 12px}
+  .app .org-committee-grid,.app .org-community-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .app .org-node{min-width:0;padding:11px 9px;overflow-wrap:anywhere}
+  .app .org-node strong,.app .org-node span{font-size:12px;line-height:1.4}
+  .app .tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding-inline:4px}
+  .app .tabs>a,.app .tabs>button{min-width:0;padding-inline:1px}
+  .app .tabs span{font-size:clamp(8px,2.5vw,10px);white-space:normal;line-height:1.15}
+  .app .admin-content{width:100%;max-width:100%;padding:24px 16px calc(40px + env(safe-area-inset-bottom))}
+  .app .admin-layout .page-title h1{font-size:clamp(30px,8.8vw,38px)}
+  .app .admin-nav{display:flex;flex-wrap:wrap;gap:6px;padding:14px 12px}
+  .app .admin-brand{width:100%;min-width:0}
+  .app .admin-nav>a{min-height:40px;max-width:100%;padding:9px 10px;overflow-wrap:anywhere}
+  .app .admin-toolbar{width:100%;min-width:0;flex-wrap:wrap}
+  .app .admin-row{min-width:0;align-items:flex-start;flex-wrap:wrap;gap:10px}
+  .app .admin-row>div{flex:1 1 100%;min-width:0;overflow-wrap:anywhere}
+  .app .admin-row button,.app .admin-row time{max-width:100%;overflow-wrap:anywhere}
+}
+@media(max-width:380px){
+  .app main{padding-inline:13px}
+  .app main:has(>.landing-intro) .hero{padding-inline:16px}
+  .app main:has(>.landing-intro) .hero-actions{grid-template-columns:minmax(0,1fr)}
+  .app .concern{display:block}
+  .app .concern-icon{margin-bottom:10px}
+  .app .budget-overview{grid-template-columns:minmax(0,1fr)}
+  .app .budget-overview .donut{grid-column:1}
+}
+
+/* Final mobile type scale: keep the desktop scale untouched and make every
+   phone view easier to scan and tap. */
+@media(max-width:767px){
+  .app{font-size:15px;line-height:1.55}
+  .app header{align-items:center;padding:8px 14px 0;gap:0}
+  .app header .brand{width:100%;height:44px;flex:1 1 100%;font-size:16px;line-height:1.15}
+  .app header .brand small{display:none}
+  .app header nav{order:3;display:flex!important;width:calc(100% + 28px);margin:0 -14px;padding:0 14px 7px;gap:14px;overflow-x:auto;font-size:12px;line-height:1.2}
+  .app header nav>a,.app header nav>button{min-height:38px;padding:8px 2px;font-size:12px}
+  .app main :is(h1,h2,h3,h4){letter-spacing:-.025em}
+  .app main h1{font-size:clamp(30px,8.8vw,40px);line-height:1.1}
+  .app main h2{font-size:clamp(22px,6.5vw,28px);line-height:1.2}
+  .app main h3{font-size:clamp(17px,4.8vw,20px);line-height:1.3}
+  .app main p{font-size:15px;line-height:1.6}
+  .app main small,.app main .muted,.app main time{font-size:12px;line-height:1.45}
+  .app main label{font-size:13px;line-height:1.4}
+  .app main input,.app main textarea,.app main select{font-size:16px;line-height:1.4}
+  .app main .button,.app main button:not(.chip):not(.theme):not(.nav-link-button){font-size:14px;line-height:1.25}
+  .app main .chip{font-size:12px;line-height:1.25}
+  .app main:has(>.landing-intro)>.landing-intro>.hero{padding-top:34px;padding-bottom:52px}
+  .app main:has(>.landing-intro) .hero .eyebrow{font-size:10px;line-height:1.45}
+  .app main:has(>.landing-intro) .hero h1{font-size:clamp(33px,9.5vw,43px);line-height:1.06}
+  .app main:has(>.landing-intro) .hero p{font-size:15px;line-height:1.6}
+  .app main:has(>.landing-intro) .stat strong{font-size:clamp(18px,5.5vw,23px)}
+  .app main:has(>.landing-intro) .stat :is(small,span){font-size:10px;line-height:1.3}
+  .app .tabs span{font-size:clamp(8px,2.5vw,10px)}
+}
+
+@media(max-width:380px){
+  .app header nav{gap:11px;font-size:11px}
+  .app header nav>a,.app header nav>button{font-size:11px}
+  .app main p{font-size:14px}
+  .app main:has(>.landing-intro) .hero p{font-size:14px}
+}
+
+/* Android phones use the real device width after the viewport meta tag is
+   applied. Keep the landing photo and all page content inside that width. */
+@media (max-width: 767px) {
+  html,
+  body,
+  #root,
+  .app {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .app main:has(> .landing-intro) > .landing-intro > .hero {
+    min-height: clamp(480px, calc(100svh - 58px), 600px);
+    background-size: cover;
+    background-position: 58% center;
+  }
+
+  .app main:has(> .landing-intro) .hero-copy,
+  .app main:has(> .landing-intro) .hero h1,
+  .app main:has(> .landing-intro) .hero p {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .app main:has(> .landing-intro) > .landing-intro > .stats,
+  .app main:has(> .landing-intro) > .section-heading,
+  .app main:has(> .landing-intro) > .grid,
+  .app main:has(> .landing-intro) > .organization {
+    max-width: calc(100% - 28px);
+  }
+}
