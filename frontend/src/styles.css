@@ -53,6 +53,43 @@
   .app .stats { margin-top: -18px; }
 }
 
+.app header { gap: 18px; }
+.app header form { max-width: 320px; }
+.app header nav { gap: 13px; font-size: 13px; white-space: nowrap; }
+.app .header-signup-link { padding: 9px 12px; border-radius: 10px; background: var(--teal); color: #fff; }
+.app header nav .header-signup-link:hover { background: #104b49; color: #fff; }
+.app .official-link { color: var(--teal); font-size: 12px; font-weight: 700; }
+.app .nav-greeting { color: var(--teal); font-size: 12px; font-weight: 700; }
+.app .nav-link-button { min-height: 44px; padding: 0 6px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 12px; transition: color .16s ease, background-color .16s ease; }
+.app .nav-link-button:hover { color: var(--teal); background: #edf4ef; }
+.dark .app .nav-link-button:hover { color: #f6f1e8; background: #294946; }
+.citizen-auth-form { border-radius: 18px; }
+.citizen-auth-form h1 { font-size: 42px; }
+.citizen-auth-form .auth-note,.citizen-auth-form .auth-switch { color: var(--muted); font-size: 12px; }
+.citizen-auth-form .auth-note { padding: 12px 14px; border-left: 3px solid #d8a84b; background: #faf5e9; }
+.citizen-auth-form .auth-switch { margin-top: 18px; }
+.citizen-auth-form .auth-switch a { color: var(--teal); font-weight: 700; }
+.citizen-auth-form button[type="submit"] { min-height: 46px; }
+.dark .citizen-auth-form .auth-note { background: #3a372b; }
+@media(max-width:950px) and (min-width:768px) {
+  .app header { gap: 10px; }
+  .app header form { max-width: 190px; }
+  .app header nav { gap: 8px; font-size: 11px; }
+  .app .official-link { font-size: 10px; }
+  .app .header-signup-link { padding: 7px 8px; }
+}
+@media(max-width:1200px) and (min-width:951px) {
+  .app header form { max-width: 180px; }
+  .app header nav { gap: 8px; font-size: 12px; }
+  .app .official-link { font-size: 11px; }
+}
+@media(max-width:767px) {
+  .app header { gap: 12px; }
+  .app header form { max-width: none; }
+  .citizen-auth-form { margin: 0 auto; }
+  .citizen-auth-form h1 { font-size: 36px; }
+}
+
 /* Home landing: give the field photo the full first viewport, edge to edge. */
 .app main:has(> .hero) {
   width: 100%;
@@ -148,4 +185,113 @@
   .org-peace { grid-column: 1 / -1; grid-row: 1; }
   .org-community-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
   .org-community-grid .org-node { min-height: 72px; padding: 11px 8px; }
+}
+
+/* Shared production polish for action buttons, links, and filter chips. */
+.app button:not(.chip):not(.theme):not(.nav-link-button),
+.app .button {
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-weight: 700;
+  letter-spacing: .005em;
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+.app .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 18px;
+  line-height: 1.2;
+  box-shadow: 0 5px 12px rgba(20, 68, 65, .13);
+}
+.app .button.primary,
+.app button.primary,
+.app header form button {
+  color: #fff;
+  background: linear-gradient(135deg, #176b66, #124e50);
+  box-shadow: 0 6px 14px rgba(21, 91, 89, .22), inset 0 1px 0 rgba(255,255,255,.16);
+}
+.app .button.secondary,
+.app button.secondary {
+  color: #174b6c;
+  background: #fff;
+  border-color: rgba(255,255,255,.76);
+  box-shadow: 0 5px 14px rgba(5, 35, 53, .16);
+}
+.app button:not(.chip):not(.theme):not(.nav-link-button):hover,
+.app .button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(12, 54, 52, .2);
+}
+.app button:not(.chip):not(.theme):not(.nav-link-button):active,
+.app .button:active {
+  transform: translateY(0) scale(.98);
+  box-shadow: 0 2px 6px rgba(12, 54, 52, .16);
+}
+.app .chip {
+  min-height: 42px;
+  border-radius: 999px;
+  font-weight: 650;
+  transition: color .16s ease, background-color .16s ease, border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+}
+.app .chip:hover { border-color: #8eb6a9; background-color: #f1f7f2; color: var(--teal); }
+.app .chip.active { background: linear-gradient(135deg, #176b66, #124e50); border-color: #155b59; color: #fff; box-shadow: 0 4px 10px rgba(21,91,89,.16); }
+.app .chip.active:hover { color: #fff; box-shadow: 0 7px 15px rgba(21,91,89,.22); }
+.app .theme { width: 44px; height: 44px; border: 1px solid #dce5dd; border-radius: 50%; display: inline-grid; place-items: center; transition: background-color .16s ease, transform .16s ease, border-color .16s ease; }
+.app .theme:hover { background: #eaf3ee; border-color: #a8c4b7; transform: rotate(-8deg); }
+.app button:disabled,
+.app .button[aria-disabled="true"] { cursor: not-allowed; opacity: .52; transform: none; box-shadow: none; }
+.app button:focus-visible,
+.app .button:focus-visible,
+.app .chip:focus-visible,
+.app .theme:focus-visible { outline: 3px solid rgba(233, 137, 82, .58); outline-offset: 3px; }
+.app button:disabled:hover,
+.app .button[aria-disabled="true"]:hover { transform: none; box-shadow: none; }
+.dark .app .chip:hover,.dark .app .theme:hover { background: #294946; border-color: #67867a; color: #f6f1e8; }
+@media(max-width:767px) {
+  .app .hero .button { min-height: 50px; }
+  .app .chip { min-height: 44px; }
+}
+.app header nav a {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  transition: color .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.app header nav a:hover,
+.app header nav a:focus-visible {
+  color: var(--teal);
+  background: #edf4ef;
+  border-color: #d9e7de;
+  border-bottom-color: #d9e7de;
+  box-shadow: 0 4px 10px rgba(23, 59, 60, .08);
+  transform: translateY(-1px);
+}
+.dark .app header nav a:hover,
+.dark .app header nav a:focus-visible {
+  color: #f6f1e8;
+  background: #294946;
+  border-color: #44635e;
+}
+@media(max-width:767px) {
+  .app header { height: 65px; flex-wrap: nowrap; gap: 6px; padding: 8px 12px; }
+  .app .brand { min-width: 0; gap: 5px; font-size: 15px; }
+  .app .brand-logo { width: 34px; height: 34px; }
+  .app .brand small { display: none; }
+  .app header form { display: none; }
+  .app header nav { display: flex; flex: none; gap: 3px; margin-left: auto; font-size: 10px; }
+  .app header nav > a[href="/projects"],
+  .app header nav > a[href="/budget"],
+  .app header nav > a[href="/concerns"],
+  .app header nav > a[href="/about"],
+  .app header nav > .theme { display: none; }
+  .app header nav a { min-height: 38px; padding: 0 6px; }
+  .app .header-signup-link { padding: 0 7px; }
+  .app .official-link { font-size: 10px; }
 }

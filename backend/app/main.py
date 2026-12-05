@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.models.domain import Concern, ConcernCreate, OfficialResponse, ResponseCreate, UpdateCreate
 from app.repository import Repository
 from app.structures.linear_search import linear_search
+from app.citizen_auth import router as citizen_auth_router
 
 app = FastAPI(title="BantayBaryo API", version="1.0.0")
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
@@ -129,4 +130,5 @@ def reset(_: None = Depends(official)):
 
 from app.admin_router import router as admin_router
 app.include_router(admin_router)
+app.include_router(citizen_auth_router)
 

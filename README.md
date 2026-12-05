@@ -22,7 +22,7 @@ npm install
 npm run dev
 ```
 
-The demo official PIN is `1234` (override with `OFFICIAL_PIN`). API docs are at `http://127.0.0.1:8000/docs`.
+The frontend proxies `/api` requests to `http://127.0.0.1:8000`, so keep the backend on port `8000`. The demo official PIN is `1234` (override with `OFFICIAL_PIN`). API docs are at `http://127.0.0.1:8000/docs`.
 
 Implementation notes for the current work session are in [docs/2026-11-21-implementation-log.md](docs/2026-11-21-implementation-log.md).
 
@@ -36,9 +36,13 @@ Open `/admin/login` after starting the frontend. The seeded demo account is `adm
 - `FifoQueue` holds newly submitted concerns until an official reviews them.
 - `SinglyLinkedList` stores each project's dated progress timeline in chronological order.
 
+## Citizen accounts
+
+Citizens can create an account at `/signup` with a nickname, password, and an email ending in `@anibs.sds.ph`, then sign in at `/login`. Passwords are bcrypt-hashed in the gitignored `backend/data/citizens.json`; bearer sessions are held in memory and expire after 24 hours. The email suffix is checked, but the address is not verified by email, so this restriction alone does not prove mailbox ownership or residency. Official accounts remain separate at `/admin/login`.
+
 ## Decisions
 
-- Fictional data uses Barangay Maliwanag and fictional names only.
+- Project, budget, and concern records remain fictional demo data; the public site is labeled for Anibongan, Lingig, Surigao del Sur.
 - The frontend uses CSS instead of a utility framework so the demo remains easy to explain and install offline.
 - Leaflet and Recharts are represented by lightweight CSS/SVG visual components in the first implementation, keeping the core mobile experience dependency-light.
 - The backend dependency allows any Pydantic v2 release because Python 3.14 requires a compatible prebuilt `pydantic-core` wheel in this environment.
