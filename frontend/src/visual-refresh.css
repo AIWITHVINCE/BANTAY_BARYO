@@ -403,4 +403,16 @@ header nav a:hover{color:#176b68;transform:translateY(-1px)}
   .app main:has(> .landing-intro) > .organization {
     max-width: calc(100% - 28px);
   }
+
+  /* Mobile already has the fixed bottom navigation. Hide the duplicate
+     desktop links from the header and keep the header to one compact row. */
+  .app header {
+    height: 58px;
+    min-height: 58px;
+    padding-block: 6px;
+  }
+
+  .app header nav {
+    display: none !important;
+  }
 }
