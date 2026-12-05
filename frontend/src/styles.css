@@ -52,3 +52,57 @@
   .app .hero p { font-size: 15px; }
   .app .stats { margin-top: -18px; }
 }
+
+/* Home landing: give the field photo the full first viewport, edge to edge. */
+.app main:has(> .hero) {
+  width: 100%;
+  max-width: none;
+  padding: 0 0 100px;
+}
+.app main:has(> .hero) > .hero {
+  width: 100%;
+  min-height: max(620px, calc(100svh - 76px));
+  margin: 0;
+  padding: clamp(36px, 7vw, 100px) max(24px, calc((100vw - 1180px) / 2));
+  display: flex;
+  align-items: center;
+  border-radius: 0;
+  background-image: url('/miadp-field-inspection.jpg');
+  background-size: cover;
+  background-position: center 44%;
+  box-shadow: none;
+}
+.app main:has(> .hero) > .hero::after {
+  background: linear-gradient(90deg, rgba(5, 33, 51, .88) 0%, rgba(5, 33, 51, .62) 52%, rgba(5, 33, 51, .12) 100%), linear-gradient(0deg, rgba(5, 33, 51, .28), transparent 45%);
+}
+.app main:has(> .hero) .hero-copy { max-width: 680px; }
+.app main:has(> .hero) .hero h1 { font-size: clamp(46px, 6vw, 78px); line-height: 1.02; }
+.app main:has(> .hero) .hero p { font-size: clamp(16px, 1.5vw, 19px); }
+.app main:has(> .hero) .hero-actions { gap: 14px; }
+.app main:has(> .hero) .hero .button { min-height: 48px; padding: 14px 20px; }
+.app main:has(> .hero) > .stats,
+.app main:has(> .hero) > .service-links,
+.app main:has(> .hero) > .section-heading,
+.app main:has(> .hero) > .grid {
+  width: min(100% - 48px, 1240px);
+  margin-left: auto;
+  margin-right: auto;
+}
+.app main:has(> .hero) > .stats { margin-top: -42px; padding: 0; }
+
+@media(max-width:767px) {
+  .app main:has(> .hero) { padding-bottom: 88px; }
+  .app main:has(> .hero) > .hero {
+    min-height: max(620px, calc(100svh - 65px));
+    padding: 42px 23px 76px;
+    background-position: 61% center;
+  }
+  .app main:has(> .hero) .hero h1 { font-size: clamp(40px, 12vw, 56px); }
+  .app main:has(> .hero) .hero-actions { display: grid; }
+  .app main:has(> .hero) .hero-actions .button { text-align: center; }
+  .app main:has(> .hero) > .stats,
+  .app main:has(> .hero) > .service-links,
+  .app main:has(> .hero) > .section-heading,
+  .app main:has(> .hero) > .grid { width: calc(100% - 34px); }
+  .app main:has(> .hero) > .stats { margin-top: -30px; }
+}
