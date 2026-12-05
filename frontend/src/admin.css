@@ -5,3 +5,60 @@
 @media(max-width:1050px){.admin-stats{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:767px){.admin-layout{display:block}.admin-nav{min-height:auto;height:auto;position:relative;padding:15px 17px 10px}.admin-nav:before{padding:0 0 13px;font-size:17px}.admin-nav:after{top:37px;left:54px}.admin-logo{width:32px;height:32px;top:12px;left:auto;right:18px}.admin-nav>a{display:inline-block;padding:9px 11px;font-size:11px;margin:0 3px 0 0}.admin-nav strong{display:none}.admin-layout .page-title{display:block;margin-bottom:24px}.admin-layout .page-title h1{font-size:37px;margin-top:12px}.admin-layout .page-title .button{margin-top:17px}.admin-content{padding:28px 17px 45px}.admin-stats{grid-template-columns:repeat(2,1fr);gap:9px}.admin-stats .stat{padding:14px}.admin-stats .stat strong{font-size:23px}.admin-actions{display:grid;grid-template-columns:1fr;gap:9px}.admin-list{padding:6px 16px}.admin-row{align-items:flex-start}}
 .app:has(.admin-layout) .admin-layout{background:#f0f4f6;color:#173b3c}.app:has(.admin-layout) .admin-nav{background:#fff;color:#173b3c;border:0;border-right:1px solid #dbe3e8;border-radius:0;box-shadow:none;padding:24px 18px}.app:has(.admin-layout) .admin-nav:before,.app:has(.admin-layout) .admin-nav:after{display:none}.app:has(.admin-layout) .admin-brand{display:flex;flex-direction:column;font-size:20px;line-height:1.1;padding-bottom:25px;border-bottom:1px solid #e0e7eb}.app:has(.admin-layout) .admin-brand b span{color:#1672a3}.app:has(.admin-layout) .admin-brand small{font-size:10px;font-weight:400;color:#71828b;margin-top:6px}.app:has(.admin-layout) .admin-logo{position:static;width:48px;height:48px;margin:0 0 10px}.app:has(.admin-layout) .admin-nav strong{margin:26px 10px 7px;color:#6c7e88}.app:has(.admin-layout) .admin-nav>a{color:#526770;border-radius:3px}.app:has(.admin-layout) .admin-nav>a:hover,.app:has(.admin-layout) .admin-nav>a.active{background:#e8f1f6;color:#075d8d}.app:has(.admin-layout) .admin-content{max-width:1400px;padding-top:38px}.app:has(.admin-layout) .admin-layout .page-title h1{font-family:'DM Sans',sans-serif;font-weight:700}.app:has(.admin-layout) .admin-stats .stat,.app:has(.admin-layout) .admin-list,.app:has(.admin-layout) .admin-form{border-radius:4px;box-shadow:none}
+/* Android admin navigation is intentionally placed at the bottom. */
+@media (max-width: 767px) {
+  .app:has(.admin-layout) > header,
+  .app:has(.admin-layout) > .tabs { display: none !important; }
+  .app:has(.admin-layout) .admin-nav {
+    position: fixed !important;
+    top: auto !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    z-index: 100 !important;
+    width: 100% !important;
+    height: calc(70px + env(safe-area-inset-bottom)) !important;
+    min-height: 70px !important;
+    padding: 4px 5px env(safe-area-inset-bottom) !important;
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 2px !important;
+    overflow-x: auto !important;
+    border-radius: 0 !important;
+    background: rgba(16, 40, 39, .98) !important;
+  }
+  .app:has(.admin-layout) .admin-brand,
+  .app:has(.admin-layout) .admin-nav > strong,
+  .app:has(.admin-layout) .admin-logo { display: none !important; }
+  .app:has(.admin-layout) .admin-nav > a,
+  .app:has(.admin-layout) .admin-nav > .admin-logout {
+    flex: 0 0 84px !important;
+    width: 84px !important;
+    height: 60px !important;
+    min-height: 60px !important;
+    margin: 0 !important;
+    padding: 5px 3px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    white-space: normal !important;
+    color: #c6d7ce !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+  }
+  .app:has(.admin-layout) .admin-nav > a.active,
+  .app:has(.admin-layout) .admin-nav > a:hover,
+  .app:has(.admin-layout) .admin-nav > .admin-logout:hover {
+    color: #ffc979 !important;
+    background: rgba(233, 137, 82, .14) !important;
+  }
+  .app:has(.admin-layout) .admin-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-bottom: calc(94px + env(safe-area-inset-bottom)) !important;
+  }
+}

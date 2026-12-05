@@ -371,6 +371,203 @@ header nav a:hover{color:#176b68;transform:translateY(-1px)}
   .app main:has(>.landing-intro) .hero p{font-size:14px}
 }
 
+/* Android admin workspace polish: clearer type, consistent cards, and a
+   two-row bottom navigation that keeps every workspace action visible. */
+@media (max-width: 767px) {
+  .app:has(.admin-layout) .admin-content {
+    padding: 24px 16px calc(150px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .app:has(.admin-layout) .admin-layout .page-title {
+    margin-bottom: 24px;
+  }
+
+  .app:has(.admin-layout) .admin-layout .page-title h1 {
+    margin: 8px 0 10px;
+    font-size: clamp(30px, 8.8vw, 38px);
+    line-height: 1.08;
+    letter-spacing: -.035em;
+  }
+
+  .app:has(.admin-layout) .admin-layout .page-title p {
+    max-width: 42ch;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .app:has(.admin-layout) .admin-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .app:has(.admin-layout) .admin-stats .stat {
+    min-height: 92px;
+    padding: 15px;
+    border-radius: 16px;
+  }
+
+  .app:has(.admin-layout) .admin-stats .stat small {
+    font-size: 10px;
+    line-height: 1.35;
+  }
+
+  .app:has(.admin-layout) .admin-stats .stat strong {
+    margin-top: 10px;
+    font-size: clamp(20px, 6vw, 27px);
+    line-height: 1.1;
+  }
+
+  .app:has(.admin-layout) .admin-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+    margin-top: 24px;
+  }
+
+  .app:has(.admin-layout) .admin-actions .button,
+  .app:has(.admin-layout) .admin-layout .page-title .button {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 15px;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .app:has(.admin-layout) .admin-list,
+  .app:has(.admin-layout) .admin-form {
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .app:has(.admin-layout) .admin-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 0;
+  }
+
+  .app:has(.admin-layout) .admin-row > div {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .app:has(.admin-layout) .admin-row strong,
+  .app:has(.admin-layout) .admin-row small,
+  .app:has(.admin-layout) .admin-row time {
+    display: block;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
+  }
+
+  .app:has(.admin-layout) .admin-row small,
+  .app:has(.admin-layout) .admin-row time {
+    margin-top: 4px;
+    font-size: 11px;
+  }
+
+  .app:has(.admin-layout) .admin-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 9px;
+    align-items: center;
+  }
+
+  .app:has(.admin-layout) .admin-toolbar .wide-search {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .app:has(.admin-layout) .admin-form h2 {
+    margin-bottom: 16px;
+    font-size: 22px;
+    line-height: 1.2;
+  }
+
+  .app:has(.admin-layout) .admin-form label {
+    gap: 7px;
+    margin: 14px 0;
+    line-height: 1.4;
+  }
+
+  .app:has(.admin-layout) .admin-form input,
+  .app:has(.admin-layout) .admin-form textarea,
+  .app:has(.admin-layout) .admin-form select {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 12px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .app:has(.admin-layout) .admin-nav {
+    height: calc(124px + env(safe-area-inset-bottom)) !important;
+    min-height: 124px !important;
+    padding: 6px 7px env(safe-area-inset-bottom) !important;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 54px;
+    align-content: center;
+    gap: 3px !important;
+    overflow: hidden !important;
+  }
+
+  .app:has(.admin-layout) .admin-nav > a,
+  .app:has(.admin-layout) .admin-nav > .admin-logout {
+    width: auto !important;
+    height: 52px !important;
+    min-height: 52px !important;
+    flex: none !important;
+    padding: 5px 2px !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+  }
+
+  .app:has(.admin-layout) .concern-workspace {
+    display: grid;
+    gap: 18px;
+  }
+
+  .app:has(.admin-layout) .concern-workspace .admin-list {
+    margin-top: 0;
+  }
+
+  .app:has(.admin-layout) .concern-response-panel {
+    margin-top: 0;
+    border: 1px solid #45645d;
+    box-shadow: 0 10px 24px rgba(4, 16, 17, .18);
+  }
+
+  .app:has(.admin-layout) .concern-response-panel textarea {
+    min-height: 130px;
+    resize: vertical;
+  }
+}
+
+@media (min-width: 768px) {
+  .app:has(.admin-layout) .concern-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, .8fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .app:has(.admin-layout) .concern-workspace .admin-list {
+    margin-top: 0;
+  }
+
+  .app:has(.admin-layout) .concern-response-panel {
+    position: sticky;
+    top: 24px;
+    margin-top: 0;
+    border: 1px solid #45645d;
+    box-shadow: 0 12px 28px rgba(4, 16, 17, .18);
+  }
+}
+
 /* Android phones use the real device width after the viewport meta tag is
    applied. Keep the landing photo and all page content inside that width. */
 @media (max-width: 767px) {
@@ -414,5 +611,84 @@ header nav a:hover{color:#176b68;transform:translateY(-1px)}
 
   .app header nav {
     display: none !important;
+  }
+
+  /* Admin workspace: use the same bottom-navigation pattern as the resident
+     mobile experience instead of placing the workspace links in a top panel. */
+  .app:has(.admin-layout) > .tabs {
+    display: none !important;
+  }
+
+  .app:has(.admin-layout) .admin-layout {
+    min-height: 100svh;
+  }
+
+  .app:has(.admin-layout) .admin-nav {
+    position: fixed;
+    z-index: 30;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: calc(70px + env(safe-area-inset-bottom));
+    min-height: 70px;
+    padding: 4px 5px env(safe-area-inset-bottom);
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 2px;
+    overflow-x: auto;
+    background: rgba(16, 40, 39, .98);
+    border-top: 1px solid #31514e;
+    box-shadow: 0 -8px 24px rgba(8, 24, 22, .24);
+    border-radius: 0;
+  }
+
+  .app:has(.admin-layout) .admin-brand,
+  .app:has(.admin-layout) .admin-nav > strong {
+    display: none;
+  }
+
+  .app:has(.admin-layout) .admin-logo {
+    display: none;
+  }
+
+  .app:has(.admin-layout) .admin-nav > a,
+  .app:has(.admin-layout) .admin-nav > .admin-logout {
+    flex: 0 0 84px;
+    width: 84px;
+    min-height: 60px;
+    height: 60px;
+    margin: 0;
+    padding: 5px 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    color: #c6d7ce;
+    background: transparent;
+    border: 0;
+    border-radius: 9px;
+    font-size: 10px;
+    line-height: 1.2;
+  }
+
+  .app:has(.admin-layout) .admin-nav > a.active,
+  .app:has(.admin-layout) .admin-nav > a:hover,
+  .app:has(.admin-layout) .admin-nav > .admin-logout:hover {
+    color: #ffc979;
+    background: rgba(233, 137, 82, .14);
+  }
+
+  .app:has(.admin-layout) .admin-nav > .admin-logout {
+    color: #ffb5a5;
+  }
+
+  .app:has(.admin-layout) .admin-content {
+    width: 100%;
+    max-width: 100%;
+    padding-bottom: calc(94px + env(safe-area-inset-bottom));
   }
 }
