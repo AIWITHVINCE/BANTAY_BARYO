@@ -1,0 +1,136 @@
+/* Soft, layered surfaces shared across the resident and official workspaces. */
+:root{--card:#fffdf9;--teal:#176b68;--deep:#193d40;--muted:#687d7b}
+body{background:#f5f4ef}
+.app:not(:has(.admin-layout)){background:radial-gradient(ellipse at 8% 18%,rgba(218,232,224,.8),transparent 31%),radial-gradient(ellipse at 92% 58%,rgba(244,223,198,.52),transparent 30%),#f6f5f0}
+header{background:rgba(250,249,245,.82);border-bottom-color:rgba(193,207,199,.55);box-shadow:0 8px 28px rgba(35,65,57,.035)}
+header nav a{transition:color .18s ease,transform .18s ease}
+header nav a:hover{color:#176b68;transform:translateY(-1px)}
+.hero{border-radius:30px;box-shadow:0 24px 60px rgba(16,55,78,.18)}
+.stats{gap:16px}
+.stat,.card,.project-card{border:1px solid rgba(211,220,211,.72);border-radius:22px;box-shadow:0 12px 32px rgba(39,64,55,.07);backdrop-filter:blur(12px)}
+.project-card{background:rgba(255,253,249,.88)}
+.project-card:hover,.concern:hover,.about-grid>.card:hover{transform:translateY(-4px);box-shadow:0 20px 42px rgba(39,64,55,.12)}
+.page-title{margin-bottom:32px}
+.page-title h1{letter-spacing:-.045em}
+.button{border-radius:14px;box-shadow:0 7px 18px rgba(23,85,79,.12)}
+.button:focus-visible,.chip:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid rgba(33,130,124,.35);outline-offset:3px}
+.chip{border-color:rgba(185,199,190,.8);background:rgba(255,255,255,.58)}
+.form-card{max-width:650px}
+.app main:has(.citizen-auth-form){position:relative;isolation:isolate;overflow:hidden;max-width:none;min-height:calc(100vh - 76px);display:grid;place-items:center;padding:48px 24px 68px;background:#f1f4ef;background-image:radial-gradient(ellipse at 18% 20%,rgba(193,218,205,.55),transparent 32%),radial-gradient(ellipse at 84% 76%,rgba(239,214,186,.5),transparent 31%)}
+.app main:has(.citizen-auth-form)::before,.app main:has(.citizen-auth-form)::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(2px)}
+.app main:has(.citizen-auth-form)::before{width:300px;height:300px;top:-110px;right:9%;background:radial-gradient(circle,rgba(55,132,113,.13),rgba(55,132,113,0) 70%)}
+.app main:has(.citizen-auth-form)::after{width:250px;height:250px;bottom:-110px;left:8%;background:radial-gradient(circle,rgba(233,137,82,.12),rgba(233,137,82,0) 70%)}
+.citizen-auth-form{width:min(100%,510px);margin:0;padding:24px 28px;background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;animation:auth-float-in .55s cubic-bezier(.2,.75,.25,1) both}
+.citizen-auth-form .eyebrow{display:inline-flex;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.9);color:#28726c;letter-spacing:.12em}
+.citizen-auth-form h1{font-size:clamp(40px,6vw,54px);margin:19px 0 10px;color:#173b3c}
+.citizen-auth-form>p:not(.auth-note):not(.auth-switch):not(.error){max-width:420px;line-height:1.75;color:#526966}
+.citizen-auth-form label{margin:17px 0;font-size:12px;color:#294d49;letter-spacing:.015em}
+.citizen-auth-form label input{padding:14px 15px;border-radius:15px;background:rgba(255,255,255,.84);color:#193d40;border:1px solid rgba(112,145,129,.32);box-shadow:0 8px 20px rgba(45,73,62,.09);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.citizen-auth-form label input::placeholder{color:#74827d}
+.citizen-auth-form label input:focus{background:#fff;transform:translateY(-1px);box-shadow:0 12px 24px rgba(45,73,62,.14)}
+.citizen-auth-form .auth-note{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.6);border:1px solid rgba(112,145,129,.24);font-size:12px;line-height:1.65;color:#405b56}
+.citizen-auth-form .button{width:100%;margin-top:8px;padding:15px;border-radius:15px;background:linear-gradient(110deg,#176b68,#23817a);box-shadow:0 12px 24px rgba(23,107,104,.22)}
+.citizen-auth-form .auth-switch{text-align:center;margin-top:24px;font-size:13px;color:#526966}
+.citizen-auth-form .auth-switch a{color:#176b68;font-weight:700}
+.app.dark main:has(.citizen-auth-form){background-color:#142b2b;background-image:radial-gradient(ellipse at 18% 20%,rgba(41,79,68,.65),transparent 34%),radial-gradient(ellipse at 84% 72%,rgba(91,66,47,.38),transparent 32%)}
+.app.dark .citizen-auth-form h1{color:#f6f1e8}
+.app.dark .citizen-auth-form .eyebrow{background:#203b39;border-color:#3e6159;color:#a8e0ce}
+.app.dark .citizen-auth-form label input{background:#203a38;border-color:#4c6a61;color:#f6f1e8;box-shadow:0 8px 20px rgba(0,0,0,.17)}
+.app.dark .citizen-auth-form label input::placeholder{color:#b3c2ba}
+.app.dark .citizen-auth-form .auth-note{background:#1c3633;border-color:#3e5c53;color:#d2ded6}
+.app.dark .citizen-auth-form label,.app.dark .citizen-auth-form>p:not(.auth-note):not(.auth-switch):not(.error),.app.dark .citizen-auth-form .auth-switch{color:#cbd8d0}
+.app.dark .citizen-auth-form .auth-switch a{color:#9fe0cf}
+.admin-layout .admin-stats .stat,.admin-layout .admin-list,.admin-layout .admin-form{border-radius:18px;box-shadow:0 12px 32px rgba(31,53,60,.06)}
+.admin-layout .admin-row{transition:background-color .18s ease}
+.admin-layout .admin-row:hover{background:rgba(91,139,150,.06)}
+.admin-layout.admin-dark .admin-stats .stat,.admin-layout.admin-dark .admin-list,.admin-layout.admin-dark .admin-form{border-radius:18px}
+.admin-login-wrap{position:relative;overflow:hidden;background:radial-gradient(ellipse at 18% 20%,rgba(222,235,222,.72),transparent 30%),radial-gradient(ellipse at 84% 72%,rgba(247,221,192,.62),transparent 29%)}
+.admin-login{background:transparent;border:0;box-shadow:none;backdrop-filter:none}
+.admin-login h1{color:#173b3c}
+.admin-login>p{color:#526966}
+.admin-login .eyebrow{display:inline-flex;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid rgba(112,145,129,.25);color:#20645e}
+.admin-login label{color:#294d49}
+.admin-login label input{padding:14px 15px;border-radius:15px;background:rgba(255,255,255,.88);color:#193d40;border-color:rgba(112,145,129,.32);box-shadow:0 7px 18px rgba(45,73,62,.09)}
+.admin-login .button{padding:15px;border-radius:15px;background:linear-gradient(110deg,#176b68,#23817a)}
+@keyframes auth-float-in{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:767px){.app main:has(.citizen-auth-form){min-height:calc(100vh - 65px);padding:34px 18px 90px}.citizen-auth-form{padding:20px 8px}.citizen-auth-form h1{font-size:42px}.hero{border-radius:24px}.stat,.card,.project-card{border-radius:18px}.admin-login{padding:20px 6px}}
+@media(prefers-reduced-motion:reduce){.citizen-auth-form{animation:none}.project-card,.concern,.about-grid>.card{transition:none}}
+
+/* BantayBaryo signature palette: deep teal, soft cream, and a small orange accent. */
+:root{--card:rgba(244,239,225,.82);--teal:#155b59;--deep:#173b3c;--sand:#e9dfc9;--orange:#e98952;--muted:#526a66}
+.app:not(.dark){background-color:#f1eee3;background-image:radial-gradient(ellipse at 13% 17%,rgba(170,201,184,.52),transparent 33%),radial-gradient(ellipse at 86% 70%,rgba(229,194,153,.38),transparent 32%),linear-gradient(135deg,rgba(249,246,237,.92),rgba(237,239,226,.82));background-attachment:fixed}
+.app:not(.dark) main:has(.citizen-auth-form){background:transparent}
+.app:not(.dark) main{background:transparent}
+.app:not(.dark) header{background:rgba(23,59,60,.96);border-bottom:1px solid rgba(255,255,255,.12);color:#f6f1e8}
+.app:not(.dark) header nav,.app:not(.dark) header nav a,.app:not(.dark) .brand{color:#f6f1e8}
+.app:not(.dark) .brand small{color:#c3d2c8}
+.app:not(.dark) header input{background:rgba(246,241,228,.12);border-color:rgba(246,241,228,.3);color:#f6f1e8}
+.app:not(.dark) header input::placeholder{color:#c3d2c8}
+.app:not(.dark) header form button{background:#e98952;color:#173b3c}
+.app:not(.dark) .theme{color:#f6f1e8}
+.app:not(.dark) .card,.app:not(.dark) .stat,.app:not(.dark) .project-card{background:rgba(244,239,225,.76);border-color:rgba(160,181,164,.42);box-shadow:0 12px 32px rgba(29,59,51,.08)}
+.app:not(.dark) .project-card:hover,.app:not(.dark) .concern:hover,.app:not(.dark) .about-grid>.card:hover{box-shadow:0 20px 42px rgba(29,59,51,.15)}
+.app:not(.dark) .button.primary,.app:not(.dark) .chip.active{background:#155b59;color:#fff8e9}
+.app:not(.dark) .citizen-auth-form .eyebrow{background:rgba(238,232,213,.7);border-color:rgba(155,181,162,.5);color:#155b59}
+.app:not(.dark) .citizen-auth-form label input{background:rgba(239,234,218,.78);border-color:rgba(114,148,126,.48);color:#173b3c}
+.app:not(.dark) .citizen-auth-form .auth-note{background:rgba(236,229,208,.65);border-color:rgba(144,168,148,.35);color:#3d5d53}
+.app:not(.dark) .citizen-auth-form .button{background:linear-gradient(110deg,#155b59,#247a70);color:#fff8e9}
+.app:not(.dark) .admin-layout{background:transparent}
+.app:not(.dark) .admin-nav{background:rgba(244,239,225,.86);border-color:rgba(146,172,155,.45)}
+.app:not(.dark) .admin-stats .stat,.app:not(.dark) .admin-list,.app:not(.dark) .admin-form{background:rgba(244,239,225,.82);border-color:rgba(146,172,155,.42)}
+.app:not(.dark) .admin-login-wrap{background:transparent}
+.app:not(.dark) .admin-login .eyebrow{background:rgba(236,229,208,.72);border-color:rgba(144,168,148,.38);color:#155b59}
+.app:not(.dark) .admin-login label input{background:rgba(239,234,218,.82);border-color:rgba(114,148,126,.48)}
+.app:not(.dark) .admin-login .button{background:linear-gradient(110deg,#155b59,#247a70);color:#fff8e9}
+.app.dark{background-color:#142b2b;background-image:radial-gradient(ellipse at 13% 17%,rgba(41,79,68,.52),transparent 33%),radial-gradient(ellipse at 86% 70%,rgba(91,66,47,.34),transparent 32%);background-attachment:fixed}
+.app.dark main:has(.citizen-auth-form){background:transparent}
+.app.dark .admin-layout{background:transparent}
+.app.dark .admin-login-wrap{background:transparent}
+.app.dark .admin-login h1{color:#f6f1e8}
+.app.dark .admin-login>p,.app.dark .admin-login label{color:#cbd8d0}
+.app.dark .admin-login .eyebrow{background:#203b39;border-color:#3e6159;color:#a8e0ce}
+.app.dark .admin-login label input{background:#203a38;color:#f6f1e8;border-color:#4c6a61}
+.app.dark .admin-login .auth-switch{color:#cbd8d0}
+.app.dark .admin-login .auth-switch a{color:#9fe0cf}
+
+/* BantayBaryo uses its deep teal palette throughout the app. */
+.app.dark {
+  --card: #1b3938;
+  --deep: #f6f1e8;
+  --muted: #b7c8c0;
+  --sand: #294743;
+  color: #f6f1e8;
+  background-color: #102827;
+}
+.app.dark header,.app.dark footer,.app.dark .tabs { background: rgba(16,40,39,.97); border-color: #31514e; color: #f6f1e8; }
+.app.dark header nav,.app.dark header nav a,.app.dark .brand,.app.dark .official-link,.app.dark .nav-greeting { color: #e4eee8; }
+.app.dark .brand small,.app.dark .hero p,.app.dark .page-title p { color: #c0d0c8; }
+.app.dark .card,.app.dark .stat,.app.dark .project-card,.app.dark .budget-overview,.app.dark .budget-list,.app.dark .form-card,.app.dark .about-grid>.card,.app.dark .concern { background: #1b3938; border-color: #31514e; color: #f6f1e8; }
+.app.dark .project-card p,.app.dark .concern p,.app.dark .about-grid p,.app.dark .detail-hero p,.app.dark .form-card p,.app.dark .timeline-item p { color: #b7c8c0; }
+.app.dark input,.app.dark textarea,.app.dark select,.app.dark .wide-search,.app.dark .response-form textarea,.app.dark .update-form input,.app.dark .update-form select { background: #142f2e !important; color: #f6f1e8 !important; border-color: #45645d !important; }
+.app.dark input::placeholder,.app.dark textarea::placeholder { color: #9fb4aa; }
+.app.dark .secondary,.app.dark .response,.app.dark .stepper span,.app.dark .concern-status,.app.dark .status i,.app.dark .success>span { background: #294743; color: #f6f1e8; }
+.app.dark .org-node { background-color: #1b3938; border-color: #31514e; color: #f6f1e8; }
+.app.dark .org-leader { background: #155b59; border-color: #155b59; }
+.app.dark .org-sk,.app.dark .org-peace { background: #294743; }
+.app.dark .org-council { background: #203e3b; }
+.app.dark .org-subteams>div { background: rgba(16,40,39,.72); }
+.app.dark .bar { background: #31514e; }
+.app.dark .ring { background: conic-gradient(var(--orange) var(--progress), #31514e 0); }
+.app.dark .secondary { background: #294743; color: #f6f1e8; }
+.app.dark .ring:after,.app.dark .donut span { background: #1b3938; color: #f6f1e8; }
+.app.dark .donut { background-image: conic-gradient(var(--orange) 0 68%, #31514e 68%); }
+.app.dark .budget-row,.app.dark .queue-row { border-color: #31514e; }
+.app.dark .timeline { border-color: #45645d; }
+.app:has(.admin-layout.admin-dark) .admin-layout { background: transparent; color: #f6f1e8; }
+.app:has(.admin-layout.admin-dark) .admin-nav { background: #163331; border-color: #31514e; color: #f6f1e8; }
+.app:has(.admin-layout.admin-dark) .admin-brand { border-color: #31514e; }
+.app:has(.admin-layout.admin-dark) .admin-brand b span { color: #e98952; }
+.app:has(.admin-layout.admin-dark) .admin-nav>a { color: #c2d2ca; }
+.app:has(.admin-layout.admin-dark) .admin-nav>a:hover,.app:has(.admin-layout.admin-dark) .admin-nav>a.active,.app:has(.admin-layout.admin-dark) .admin-theme-toggle:hover,.app:has(.admin-layout.admin-dark) .admin-logout:hover { background: #294743; color: #fff; }
+.app:has(.admin-layout.admin-dark) .admin-stats .stat,.app:has(.admin-layout.admin-dark) .admin-list,.app:has(.admin-layout.admin-dark) .admin-form { background: #1b3938; border-color: #31514e; color: #f6f1e8; }
+.app:has(.admin-layout.admin-dark) .admin-stats .stat:after { background: #254541; }
+.app:has(.admin-layout.admin-dark) .admin-form input,.app:has(.admin-layout.admin-dark) .admin-form textarea,.app:has(.admin-layout.admin-dark) .admin-form select,.app:has(.admin-layout.admin-dark) .admin-toolbar input { background: #142f2e !important; color: #f6f1e8 !important; border-color: #45645d !important; }
+.app:has(.admin-layout.admin-dark) .admin-row,.app:has(.admin-layout.admin-dark) .admin-brand { border-color: #31514e; }
+.app:has(.admin-layout.admin-dark) .admin-nav strong,.app:has(.admin-layout.admin-dark) .admin-brand small,.app:has(.admin-layout.admin-dark) .admin-row small,.app:has(.admin-layout.admin-dark) .admin-row time,.app:has(.admin-layout.admin-dark) .admin-form>p,.app:has(.admin-layout.admin-dark) .admin-empty { color: #b7c8c0; }
+.app.dark .admin-login-wrap { background: transparent; }
