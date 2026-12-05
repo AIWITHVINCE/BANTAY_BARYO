@@ -2,6 +2,18 @@
   {
     "admin": "admin",
     "action": "process_concern",
+    "target": "c-78650718",
+    "timestamp": "2026-12-05T13:21:49.350945+00:00"
+  },
+  {
+    "admin": "admin",
+    "action": "process_concern",
+    "target": "c8",
+    "timestamp": "2026-12-05T13:21:47.006478+00:00"
+  },
+  {
+    "admin": "admin",
+    "action": "process_concern",
     "target": "c7",
     "timestamp": "2026-12-05T05:53:59.245354+00:00"
   },

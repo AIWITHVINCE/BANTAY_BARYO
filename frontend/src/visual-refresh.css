@@ -93,6 +93,50 @@ header nav a:hover{color:#176b68;transform:translateY(-1px)}
 .app.dark .admin-login .auth-switch{color:#cbd8d0}
 .app.dark .admin-login .auth-switch a{color:#9fe0cf}
 
+/* Final responsive header rules: one calm row on desktop, brand plus bottom
+   navigation on phones so the landing content gets the full screen width. */
+.app header{min-height:76px;height:76px;flex-wrap:nowrap;justify-content:space-between;gap:clamp(16px,3vw,40px);padding-inline:max(24px,calc((100vw - 1240px)/2))}
+.app header .brand{flex:0 0 auto;min-width:230px;white-space:nowrap}
+.app header nav{flex:0 1 auto;min-width:0;margin-left:auto;gap:clamp(8px,1.4vw,20px);font-size:clamp(12px,.95vw,14px);white-space:nowrap}
+.app header nav>a,.app header nav>button{flex:0 0 auto}
+@media(max-width:1100px) and (min-width:768px){
+  .app header{padding-inline:20px;gap:18px}
+  .app header .brand{min-width:205px;font-size:17px;gap:7px}
+  .app header .brand-logo{width:38px;height:38px}
+  .app header nav{gap:7px;font-size:11px}
+  .app header nav a{padding-inline:7px}
+}
+@media(max-width:767px){
+  .app header{height:58px;min-height:58px;display:flex;flex-wrap:nowrap;justify-content:flex-start;padding:6px 16px;gap:0}
+  .app header .brand{height:44px;min-width:0;flex:0 1 auto;gap:8px;font-size:16px}
+  .app header .brand-logo{width:34px;height:34px}
+  .app header .brand small{display:none}
+  .app header nav{display:none!important}
+  .app .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));align-items:stretch;justify-content:initial;gap:0;height:calc(66px + env(safe-area-inset-bottom));padding:4px 5px env(safe-area-inset-bottom);background:rgba(20,48,46,.97);border-top:1px solid rgba(214,231,216,.18);box-shadow:0 -8px 24px rgba(8,24,22,.2);backdrop-filter:blur(16px)}
+  .app .tabs>a,.app .tabs>button{width:100%;min-width:0;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:2px 1px;color:#c6d7ce;font-size:18px;text-align:center;white-space:nowrap}
+  .app .tabs span{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:clamp(8px,2.7vw,10px);line-height:1.2}
+  .app .tabs a:hover,.app .tabs a:focus-visible,.app .tabs a:active{color:#ffc979;background:rgba(233,137,82,.12)}
+  .app main{padding-top:22px}
+  .app main:has(>.landing-intro){padding-top:0}
+  .app main:has(>.landing-intro)>.landing-intro>.hero{min-height:max(570px,calc(100svh - 58px));padding:clamp(30px,8vh,60px) clamp(18px,6vw,28px) 54px;background-position:62% center}
+  .app main:has(>.landing-intro) .hero-copy{width:100%;max-width:570px}
+  .app main:has(>.landing-intro) .hero .eyebrow{max-width:34ch;font-size:10px;line-height:1.55;letter-spacing:.13em}
+  .app main:has(>.landing-intro) .hero h1{max-width:13ch;margin:16px 0;font-size:clamp(34px,9.8vw,46px);line-height:1.05;letter-spacing:-.04em}
+  .app main:has(>.landing-intro) .hero p{max-width:38ch;margin:0;font-size:15px;line-height:1.6}
+  .app main:has(>.landing-intro) .hero-actions{width:min(100%,360px);display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:21px}
+  .app main:has(>.landing-intro) .hero-actions .button{min-height:48px;width:100%;display:flex;align-items:center;justify-content:center;padding:12px;font-size:14px}
+  .app main:has(>.landing-intro)>.landing-intro>.stats{margin-top:-20px}
+}
+@media(max-width:380px){
+  .app header{padding-inline:13px}
+  .app .brand{font-size:15px}
+  .app .brand-logo{width:31px;height:31px}
+  .app .tabs{padding-inline:3px}
+  .app .tabs span{font-size:8px}
+  .app main:has(>.landing-intro)>.landing-intro>.hero{padding-inline:17px}
+  .app main:has(>.landing-intro) .hero-actions{grid-template-columns:1fr}
+}
+
 /* BantayBaryo uses its deep teal palette throughout the app. */
 .app.dark {
   --card: #1b3938;
@@ -136,22 +180,3 @@ header nav a:hover{color:#176b68;transform:translateY(-1px)}
 .app.dark .admin-login-wrap { background: transparent; }
 .project-welcome { width: auto; margin: 0 0 28px; padding: 0; border: 0; background: transparent; color: #f6f1e8; font: 600 clamp(18px, 2vw, 22px)/1.45 "DM Sans", sans-serif; letter-spacing: -.015em; }@media(max-width:767px) { .project-welcome { margin-bottom: 22px; font-size: 18px; } }
 .how-it-works { width: min(100% - 48px, 1240px); margin: 54px auto 0; }.how-it-works .section-heading { margin: 0 0 22px; }.how-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }.how-step { padding: 24px; }.how-step>span { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #294743; color: #e98952; font-weight: 700; }.how-step h3 { margin: 18px 0 8px; font-size: 18px; }.how-step p { margin: 0; color: #b7c8c0; font-size: 14px; line-height: 1.65; }@media(max-width:767px) { .how-it-works { width: calc(100% - 34px); margin-top: 40px; } .how-steps { grid-template-columns: 1fr; gap: 12px; } .how-step { padding: 20px; } }.app main #home,.app main #how-it-works,.app main #org-structure { scroll-margin-top: 92px; }.app main .scroll-reveal { opacity: var(--reveal-opacity, 1); transform: translateY(var(--reveal-offset, 0px)); transition: opacity .08s linear; will-change: opacity, transform; }@media(prefers-reduced-motion:reduce) { .app main .scroll-reveal { opacity: 1; transform: none; transition: none; will-change: auto; } }/* Brighter actions with the BantayBaryo teal and orange palette. */.app button:not(.chip):not(.theme):not(.nav-link-button),.app .button { border: 1px solid rgba(140,216,199,.2); border-radius: 13px; color: #fff8eb; background: linear-gradient(135deg,#21877c,#155b59 72%); box-shadow: 0 7px 18px rgba(4,16,17,.28),inset 0 1px 0 rgba(255,255,255,.15); transition: transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease; }.app .button.primary,.app button.primary,.app header form button { color: #fff8eb; background: linear-gradient(135deg,#21877c,#155b59 72%); }.app .button.secondary,.app button.secondary { color: #26342f; border-color: rgba(255,207,145,.52); background: linear-gradient(135deg,#ffc979,#e98952); box-shadow: 0 7px 18px rgba(233,137,82,.2),inset 0 1px 0 rgba(255,255,255,.28); }.app button:not(.chip):not(.theme):not(.nav-link-button):hover,.app .button:hover { transform: translateY(-2px); box-shadow: 0 11px 24px rgba(4,16,17,.36),inset 0 1px 0 rgba(255,255,255,.2); }.app .button.secondary:hover,.app button.secondary:hover { background: linear-gradient(135deg,#ffd895,#f09a61); box-shadow: 0 11px 24px rgba(233,137,82,.3); }.app button:not(.chip):not(.theme):not(.nav-link-button):active,.app .button:active { transform: translateY(0) scale(.98); }.app .chip { color: #d3e1d9; border-color: #45645d; background: linear-gradient(145deg,#1b3938,#16312f); box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }.app .chip:hover { color: #fff8eb; border-color: #e98952; background: #294743; }.app .chip.active { color: #26342f; border-color: #f2a967; background: linear-gradient(135deg,#ffc979,#e98952); box-shadow: 0 5px 14px rgba(233,137,82,.2); }.app .chip.active:hover { color: #26342f; background: linear-gradient(135deg,#ffd895,#f09a61); }.app .nav-link-button { border: 1px solid #45645d; border-radius: 10px; padding: 8px 12px; color: #e6eee8; background: #1b3938; }.app .nav-link-button:hover { color: #fff8eb; border-color: #e98952; background: #294743; }.app:has(.admin-layout.admin-dark) .admin-logout { border: 1px solid rgba(255,150,131,.25); border-radius: 10px; color: #ffb5a5; background: linear-gradient(135deg,#583b3a,#3b2a2a); }.app:has(.admin-layout.admin-dark) .admin-logout:hover { border-color: #ff9d83; background: linear-gradient(135deg,#704542,#4b302f); }.app button:disabled,.app .button[aria-disabled="true"] { opacity: .5; cursor: not-allowed; filter: saturate(.55); transform: none; box-shadow: none; }/* Admin workspace actions and page motion. */.app:has(.admin-layout.admin-dark) .admin-content .button,.app:has(.admin-layout.admin-dark) .admin-content button:not(.chip) { min-height: 44px; font-weight: 700; letter-spacing: .01em; transition: transform .2s cubic-bezier(.2,.75,.25,1),box-shadow .2s ease,filter .2s ease,background .2s ease; }.app:has(.admin-layout.admin-dark) .admin-content .button:hover,.app:has(.admin-layout.admin-dark) .admin-content button:not(.chip):hover { transform: translateY(-2px); filter: brightness(1.09); box-shadow: 0 12px 24px rgba(4,16,17,.38),inset 0 1px 0 rgba(255,255,255,.2); }.app:has(.admin-layout.admin-dark) .admin-content .button:active,.app:has(.admin-layout.admin-dark) .admin-content button:not(.chip):active { transform: translateY(0) scale(.97); filter: brightness(.96); }.app:has(.admin-layout.admin-dark) .admin-content .chip { transition: transform .18s ease,background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease; }.app:has(.admin-layout.admin-dark) .admin-content .chip:hover { transform: translateY(-1px); }.app:has(.admin-layout.admin-dark) .admin-content .chip.active { color: #26342f; }.app:has(.admin-layout.admin-dark) .admin-nav>a { transition: color .18s ease,background .18s ease,transform .18s ease; }.app:has(.admin-layout.admin-dark) .admin-nav>a:hover { transform: translateX(3px); }.app:has(.admin-layout.admin-dark) .admin-content > * { animation: admin-content-enter .48s cubic-bezier(.2,.75,.25,1) both; }.app:has(.admin-layout.admin-dark) .admin-content > *:nth-child(2) { animation-delay: .06s; }.app:has(.admin-layout.admin-dark) .admin-content > *:nth-child(3) { animation-delay: .12s; }.app:has(.admin-layout.admin-dark) .admin-stats .stat { animation: admin-content-enter .42s cubic-bezier(.2,.75,.25,1) both; }.app:has(.admin-layout.admin-dark) .admin-stats .stat:nth-child(2) { animation-delay: .05s; }.app:has(.admin-layout.admin-dark) .admin-stats .stat:nth-child(3) { animation-delay: .1s; }.app:has(.admin-layout.admin-dark) .admin-stats .stat:nth-child(4) { animation-delay: .15s; }.app:has(.admin-layout.admin-dark) .admin-stats .stat:nth-child(5) { animation-delay: .2s; }.app:has(.admin-layout.admin-dark) .admin-content button:disabled,.app:has(.admin-layout.admin-dark) .admin-content .button[aria-disabled="true"] { opacity: .5; cursor: not-allowed; transform: none; filter: none; box-shadow: none; }.admin-login { animation: admin-content-enter .5s cubic-bezier(.2,.75,.25,1) both; }@keyframes admin-content-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }@media(prefers-reduced-motion:reduce) { .app:has(.admin-layout.admin-dark) .admin-content > *,.app:has(.admin-layout.admin-dark) .admin-stats .stat,.admin-login { animation: none; } .app:has(.admin-layout.admin-dark) .admin-content .button,.app:has(.admin-layout.admin-dark) .admin-content button,.app:has(.admin-layout.admin-dark) .admin-nav>a { transition: none; } }
-/* Clearer text entrances, with a stronger sequence in the landing hero. */
-@keyframes text-soft-rise{
-  from{opacity:0;translate:0 22px;filter:blur(3px)}
-  to{opacity:1;translate:0 0;filter:blur(0)}
-}
-.app main :is(h1,h2,h3,p,.eyebrow,.button,.section-heading>a,.stat small,.stat strong,.stat span,.how-step>span,.category,.status,.card-meta,.progress-row,.timeline-item>*,.org-node>*,.org-community-label){
-  animation:text-soft-rise .8s cubic-bezier(.2,.75,.25,1) both;
-}
-.app main :is(h1,h2,h3,p,.eyebrow,.button,.section-heading>a,.stat small,.stat strong,.stat span,.how-step>span,.category,.status,.card-meta,.progress-row,.timeline-item>*,.org-node>*,.org-community-label):nth-child(2){animation-delay:.12s}
-.app main :is(h1,h2,h3,p,.eyebrow,.button,.section-heading>a,.stat small,.stat strong,.stat span,.how-step>span,.category,.status,.card-meta,.progress-row,.timeline-item>*,.org-node>*,.org-community-label):nth-child(3){animation-delay:.24s}
-.app main :is(h1,h2,h3,p,.eyebrow,.button,.section-heading>a,.stat small,.stat strong,.stat span,.how-step>span,.category,.status,.card-meta,.progress-row,.timeline-item>*,.org-node>*,.org-community-label):nth-child(4){animation-delay:.36s}
-.app main:has(>.landing-intro) .hero-copy>.eyebrow{animation-delay:.08s}
-.app main:has(>.landing-intro) .hero-copy>h1{animation-delay:.22s}
-.app main:has(>.landing-intro) .hero-copy>p{animation-delay:.38s}
-.app main:has(>.landing-intro) .hero-copy>.hero-actions{animation:text-soft-rise .9s .54s cubic-bezier(.2,.75,.25,1) both}
-@media(prefers-reduced-motion:reduce){
-  .app main :is(h1,h2,h3,p,.eyebrow,.button,.section-heading>a,.stat small,.stat strong,.stat span,.how-step>span,.category,.status,.card-meta,.progress-row,.timeline-item>*,.org-node>*,.org-community-label),
-  .app main:has(>.landing-intro) .hero-copy>.hero-actions{animation:none}
-}
