@@ -1,0 +1,11 @@
+/about        /index.html  200
+/projects     /index.html  200
+/projects/*   /index.html  200
+/budget       /index.html  200
+/concerns     /index.html  200
+/concerns/*   /index.html  200
+/submit       /index.html  200
+/signup       /index.html  200
+/login        /index.html  200
+/admin        /index.html  200
+/admin/*      /index.html  200
