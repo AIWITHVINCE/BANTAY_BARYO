@@ -763,6 +763,66 @@ header nav a:hover{color:#176b68;transform:translateY(-1px)}
   }
 }
 
+/* Admin overview charts: status mix and spending progress. */
+.app:has(.admin-layout) .admin-overview-charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  gap: 18px;
+  margin-top: 26px;
+}
+.app:has(.admin-layout) .admin-chart-card {
+  min-width: 0;
+  padding: clamp(20px, 2.5vw, 30px);
+  border: 1px solid #31514e;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #1b3938, #17312f);
+  box-shadow: 0 14px 32px rgba(2, 13, 14, .18), inset 0 1px 0 rgba(255, 255, 255, .035);
+  color: #f6f1e8;
+}
+.app:has(.admin-layout) .admin-chart-card h2 { margin: 7px 0 0; font-size: 23px; line-height: 1.25; letter-spacing: -.025em; }
+.app:has(.admin-layout) .admin-chart-card > div:first-child p { margin: 7px 0 0; color: #b7c8c0; font-size: 13px; line-height: 1.55; }
+.app:has(.admin-layout) .admin-chart-content { display: grid; grid-template-columns: minmax(118px, 150px) minmax(0, 1fr); align-items: center; gap: 22px; margin-top: 23px; }
+.app:has(.admin-layout) .admin-status-donut { width: min(100%, 146px); aspect-ratio: 1; padding: 11px; display: grid; place-items: center; border-radius: 50%; background: var(--admin-status-chart); box-shadow: 0 8px 22px rgba(0, 0, 0, .2); }
+.app:has(.admin-layout) .admin-status-donut > div { width: 100%; height: 100%; display: grid; align-content: center; justify-items: center; border: 1px solid rgba(191, 219, 205, .12); border-radius: 50%; background: #1b3938; }
+.app:has(.admin-layout) .admin-status-donut strong { font-size: 29px; line-height: 1.1; }
+.app:has(.admin-layout) .admin-status-donut span { margin-top: 3px; color: #b7c8c0; font-size: 10px; }
+.app:has(.admin-layout) .admin-status-legend { display: grid; gap: 12px; }
+.app:has(.admin-layout) .admin-status-row { min-width: 0; display: grid; grid-template-columns: 9px minmax(0, 1fr) auto auto; align-items: center; gap: 8px; color: #d7e1d9; font-size: 12px; line-height: 1.35; }
+.app:has(.admin-layout) .admin-status-row strong { color: #fff; font-size: 13px; font-variant-numeric: tabular-nums; }
+.app:has(.admin-layout) .admin-status-row small { min-width: 32px; color: #a9beb3; font-size: 10px; text-align: right; }
+.app:has(.admin-layout) .admin-status-dot { width: 9px; height: 9px; border-radius: 50%; }
+.app:has(.admin-layout) .admin-status-dot.planned { background: #91b8d6; }
+.app:has(.admin-layout) .admin-status-dot.ongoing { background: #e8b44f; }
+.app:has(.admin-layout) .admin-status-dot.delayed { background: #df806d; }
+.app:has(.admin-layout) .admin-status-dot.completed { background: #70b59a; }
+.app:has(.admin-layout) .admin-budget-values { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin: 30px 0 16px; }
+.app:has(.admin-layout) .admin-budget-values > div small { display: block; color: #afc4b8; font-size: 10px; letter-spacing: .1em; }
+.app:has(.admin-layout) .admin-budget-values > div strong { display: block; margin-top: 7px; font-size: clamp(23px, 2.3vw, 32px); line-height: 1.15; overflow-wrap: anywhere; }
+.app:has(.admin-layout) .admin-budget-values > span { flex: 0 0 auto; color: #ffd18b; font-size: 21px; font-weight: 700; text-align: right; }
+.app:has(.admin-layout) .admin-budget-values > span small { display: block; color: #afc4b8; font-size: 10px; font-weight: 500; }
+.app:has(.admin-layout) .admin-budget-track { height: 11px; overflow: hidden; border-radius: 99px; background: rgba(215, 231, 218, .13); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .18); }
+.app:has(.admin-layout) .admin-budget-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #e4a44d, #f4c878); box-shadow: 0 0 16px rgba(233, 163, 77, .32); transition: width .8s cubic-bezier(.2,.75,.25,1); }
+.app:has(.admin-layout) .admin-budget-range,
+.app:has(.admin-layout) .admin-budget-remaining { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 11px; line-height: 1.5; }
+.app:has(.admin-layout) .admin-budget-range { margin-top: 10px; color: #afc4b8; }
+.app:has(.admin-layout) .admin-budget-range strong { color: #e5ece4; text-align: right; overflow-wrap: anywhere; }
+.app:has(.admin-layout) .admin-budget-remaining { margin-top: 22px; padding-top: 15px; border-top: 1px solid rgba(191, 219, 205, .14); color: #c4d3ca; }
+.app:has(.admin-layout) .admin-budget-remaining strong { color: #fff; font-size: 13px; text-align: right; overflow-wrap: anywhere; }
+@media (max-width: 1100px) {
+  .app:has(.admin-layout) .admin-overview-charts { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+  .app:has(.admin-layout) .admin-overview-charts { gap: 13px; margin-top: 20px; }
+  .app:has(.admin-layout) .admin-chart-card { padding: 19px; border-radius: 16px; }
+  .app:has(.admin-layout) .admin-chart-card h2 { font-size: 21px; }
+  .app:has(.admin-layout) .admin-chart-content { grid-template-columns: minmax(108px, 132px) minmax(0, 1fr); gap: 17px; margin-top: 19px; }
+  .app:has(.admin-layout) .admin-status-donut { padding: 9px; }
+  .app:has(.admin-layout) .admin-status-donut strong { font-size: 25px; }
+  .app:has(.admin-layout) .admin-status-legend { gap: 10px; }
+  .app:has(.admin-layout) .admin-status-row { gap: 6px; font-size: 11px; }
+  .app:has(.admin-layout) .admin-budget-values { margin-top: 24px; }
+}
+
 @media (min-width: 768px) {
   .app:has(.admin-layout) .concern-workspace {
     display: grid;
@@ -1101,4 +1161,320 @@ header nav a:hover{color:#176b68;transform:translateY(-1px)}
 }
 @media(prefers-reduced-motion:reduce){
   .app :is(main .card,main .stat,main .project-card,main .concern,main .org-node,.admin-content .admin-list,.admin-content .admin-form,.admin-content .admin-stats .stat){transition:none}
+}
+/* Give landing sections a gentle fade after they have nearly left the screen. */
+.app main .scroll-reveal { transition: opacity .35s ease, transform .35s ease; }
+@media(prefers-reduced-motion:reduce){ .app main .scroll-reveal { transition: none; } }
+
+/* Site-wide type, spacing, and a persistent glass navigation bar. */
+.app {
+  --content-width: 1240px;
+  --page-gutter: clamp(20px, 4.5vw, 64px);
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.app header {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  min-height: 72px;
+  height: auto;
+  padding-top: max(8px, env(safe-area-inset-top));
+  padding-bottom: 8px;
+  background: rgba(20, 43, 43, .92);
+  border-bottom: 1px solid rgba(196, 224, 210, .18);
+  box-shadow: 0 8px 26px rgba(4, 18, 18, .2);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+.app main h1,
+.app main h2,
+.app main h3,
+.app main h4 { line-height: 1.2; text-wrap: balance; }
+.app main p { max-width: 68ch; line-height: 1.7; }
+.app main :is(input,textarea,select) { min-height: 44px; }
+.app main textarea { min-height: 120px; }
+.app main .section-heading { gap: 24px; }
+.app main .page-title { margin-bottom: clamp(28px, 4vw, 48px); }
+.app main .grid,
+.app main .concerns,
+.app main .about-grid,
+.app main .how-steps { gap: clamp(14px, 1.8vw, 24px); }
+.app main :is(.card,.project-card,.concern,.stat) { padding: clamp(18px, 2vw, 26px); }
+.app main .project-card h3,
+.app main .concern h3 { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.35; }
+.app footer { line-height: 1.6; }
+@media (min-width: 768px) {
+  .app header { padding-inline: max(28px, calc((100vw - var(--content-width)) / 2)); }
+  .app header nav { gap: clamp(8px, 1.2vw, 18px); }
+  .app main:not(:has(> .landing-intro)) { padding-inline: var(--page-gutter); }
+  .app main:has(> .landing-intro) > :is(.section-heading,.grid,.organization) {
+    width: min(calc(100% - 2 * var(--page-gutter)), var(--content-width));
+    margin-inline: auto;
+  }
+  .app main:has(> .landing-intro) > .section-heading { margin-top: clamp(52px, 6vw, 76px); }
+}
+@media (max-width: 767px) {
+  .app { font-size: 15px; line-height: 1.62; }
+  .app header { min-height: 58px; height: 58px; padding: 5px 16px 5px; }
+  .app main { padding-top: 34px; }
+  .app main h1 { font-size: clamp(31px, 8.2vw, 40px); line-height: 1.12; }
+  .app main h2 { font-size: clamp(23px, 6.2vw, 29px); line-height: 1.2; }
+  .app main h3 { font-size: clamp(18px, 4.8vw, 21px); line-height: 1.3; }
+  .app main p { font-size: 15px; line-height: 1.65; }
+  .app main .section-heading { align-items: flex-start; margin: 44px 0 18px; gap: 12px; }
+  .app main .page-title { margin-bottom: 28px; }
+  .app main :is(.card,.project-card,.concern,.stat) { padding: 18px; }
+  .app main .grid,
+  .app main .concerns,
+  .app main .about-grid,
+  .app main .how-steps { gap: 14px; }
+  .app main:has(> .landing-intro) > :is(.section-heading,.grid,.organization) {
+    width: calc(100% - 32px);
+    max-width: 600px;
+    margin-inline: auto;
+  }
+  .app main:has(> .landing-intro) > .section-heading { margin-top: 44px; }
+  .app main:has(> .landing-intro) > .grid { margin-top: 18px; }
+}
+
+/* Official workspace: clearer hierarchy, consistent panels, and readable rows. */
+.app:has(.admin-layout) .admin-layout {
+  grid-template-columns: 260px minmax(0, 1fr);
+}
+.app:has(.admin-layout) .admin-nav {
+  padding: 28px 18px;
+  gap: 5px;
+}
+.app:has(.admin-layout) .admin-nav > a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 11px 13px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.app:has(.admin-layout) .admin-nav > strong {
+  margin: 25px 12px 8px;
+  font-size: 10px;
+  letter-spacing: .14em;
+}
+.app:has(.admin-layout) .admin-content {
+  max-width: 1480px;
+  padding: clamp(30px, 4vw, 58px) clamp(24px, 4vw, 62px) 92px;
+}
+.app:has(.admin-layout) .admin-layout .page-title {
+  align-items: flex-start;
+  gap: 24px;
+  margin: 0 0 34px;
+}
+.app:has(.admin-layout) .admin-layout .page-title h1 {
+  margin: 9px 0 10px;
+  font-size: clamp(36px, 3vw, 46px);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+.app:has(.admin-layout) .admin-layout .page-title p {
+  max-width: 66ch;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.app:has(.admin-layout) .admin-stats {
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+.app:has(.admin-layout) .admin-stats .stat,
+.app:has(.admin-layout) .admin-list,
+.app:has(.admin-layout) .admin-form {
+  border: 1px solid rgba(138, 167, 155, .24);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(2, 13, 14, .14);
+}
+.app:has(.admin-layout) .admin-stats .stat {
+  min-height: 122px;
+  padding: 22px;
+}
+.app:has(.admin-layout) .admin-stats .stat small {
+  position: relative;
+  z-index: 1;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: .045em;
+}
+.app:has(.admin-layout) .admin-stats .stat strong {
+  position: relative;
+  z-index: 1;
+  margin-top: 13px;
+  font: 700 clamp(24px, 2.2vw, 31px)/1.15 "DM Sans", sans-serif;
+  overflow-wrap: anywhere;
+}
+.app:has(.admin-layout) .admin-actions {
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+.app:has(.admin-layout) .admin-actions .button,
+.app:has(.admin-layout) .admin-layout .page-title .button {
+  min-height: 46px;
+  padding: 12px 17px;
+  line-height: 1.35;
+}
+.app:has(.admin-layout) .admin-toolbar {
+  gap: 12px;
+  margin: 0 0 20px;
+}
+.app:has(.admin-layout) .admin-toolbar .wide-search {
+  min-height: 48px;
+  padding: 12px 15px;
+  border-radius: 12px;
+}
+.app:has(.admin-layout) .admin-list,
+.app:has(.admin-layout) .admin-form {
+  margin-top: 20px;
+  padding: 8px 24px;
+}
+.app:has(.admin-layout) .admin-row {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 0;
+}
+.app:has(.admin-layout) .admin-row > div { min-width: 0; }
+.app:has(.admin-layout) .admin-row strong {
+  display: block;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.app:has(.admin-layout) .admin-row small,
+.app:has(.admin-layout) .admin-row time {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.app:has(.admin-layout) .admin-row .chip {
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding: 8px 13px;
+  font-size: 12px;
+}
+.app:has(.admin-layout) .admin-form h2 {
+  margin: 0 0 20px;
+  font-size: 22px;
+  line-height: 1.3;
+}
+.app:has(.admin-layout) .admin-form > p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.app:has(.admin-layout) .admin-form label {
+  margin: 18px 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.app:has(.admin-layout) .admin-form :is(input,textarea,select) {
+  min-height: 46px;
+  margin-top: 7px;
+  padding: 11px 13px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.app:has(.admin-layout) .admin-form textarea { min-height: 128px; }
+.app:has(.admin-layout) .admin-empty,
+.app:has(.admin-layout) .admin-loading {
+  padding: 24px 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.app:has(.admin-layout) .concern-workspace { gap: 22px; }
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .app:has(.admin-layout) .admin-layout { grid-template-columns: 220px minmax(0, 1fr); }
+  .app:has(.admin-layout) .admin-content { padding-inline: 28px; }
+  .app:has(.admin-layout) .concern-workspace { grid-template-columns: minmax(0, 1fr); }
+  .app:has(.admin-layout) .concern-response-panel { position: static; }
+}
+
+@media (max-width: 767px) {
+  .app:has(.admin-layout) .admin-content {
+    padding: 27px 17px calc(154px + env(safe-area-inset-bottom)) !important;
+  }
+  .app:has(.admin-layout) .admin-layout .page-title {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .app:has(.admin-layout) .admin-layout .page-title h1 {
+    margin: 7px 0 9px;
+    font-size: clamp(30px, 8vw, 38px);
+    line-height: 1.12;
+  }
+  .app:has(.admin-layout) .admin-layout .page-title p {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .app:has(.admin-layout) .admin-layout .page-title .button { width: 100%; }
+  .app:has(.admin-layout) .admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .app:has(.admin-layout) .admin-stats .stat {
+    min-height: 100px;
+    padding: 15px;
+    border-radius: 15px;
+  }
+  .app:has(.admin-layout) .admin-stats .stat small { font-size: 10px; }
+  .app:has(.admin-layout) .admin-stats .stat strong {
+    margin-top: 10px;
+    font-size: clamp(20px, 6vw, 25px);
+  }
+  .app:has(.admin-layout) .admin-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .app:has(.admin-layout) .admin-actions .button { width: 100%; text-align: center; }
+  .app:has(.admin-layout) .admin-toolbar { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .app:has(.admin-layout) .admin-toolbar .button { min-height: 46px; padding-inline: 13px; }
+  .app:has(.admin-layout) .admin-list,
+  .app:has(.admin-layout) .admin-form {
+    margin-top: 16px;
+    padding: 8px 16px;
+    border-radius: 16px;
+  }
+  .app:has(.admin-layout) .admin-row { align-items: flex-start; gap: 10px; padding: 15px 0; }
+  .app:has(.admin-layout) .admin-row > div { flex: 1 1 100%; }
+  .app:has(.admin-layout) .admin-row strong { font-size: 13px; }
+  .app:has(.admin-layout) .admin-row small,
+  .app:has(.admin-layout) .admin-row time { font-size: 11px; }
+  .app:has(.admin-layout) .admin-row .chip { min-height: 36px; }
+  .app:has(.admin-layout) .admin-form h2 { margin-bottom: 16px; font-size: 20px; }
+  .app:has(.admin-layout) .admin-form label { margin: 15px 0; font-size: 12px; }
+  .app:has(.admin-layout) .admin-form :is(input,textarea,select) { font-size: 16px; }
+  .app:has(.admin-layout) .concern-workspace { gap: 14px; }
+}
+
+@media (min-width: 768px) {
+  .app:has(.admin-layout) .admin-stats {
+    grid-template-columns: repeat(5, minmax(176px, 1fr));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding: 2px 2px 12px;
+    scrollbar-width: thin;
+  }
+  .app:has(.admin-layout) .admin-stats .stat {
+    min-width: 176px;
+    min-height: 126px;
+    scroll-snap-align: start;
+  }
 }

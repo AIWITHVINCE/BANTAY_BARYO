@@ -1,0 +1,32 @@
+[
+  {
+    "id": "citizen-c4b73c09e3744837bdb9b1ee1927e369",
+    "nickname": "paw",
+    "email": "paw@anibs.sds.ph",
+    "password_hash": "$2b$12$ncwNk3Zp1JqSiAoIiMbMi.kZ3FgdjddC5qcJrX3FiNreVAnTiEdWq"
+  },
+  {
+    "id": "citizen-51021dfa4df2435b88972b843be3b9ce",
+    "nickname": "luna",
+    "email": "luna@anibs.sds.ph",
+    "password_hash": "$2b$12$1JIqIjHWMsXLgnM2zUC9GuYpEjVliQeW.xjeJlqrC9XUh98yORTLK"
+  },
+  {
+    "id": "citizen-7921162df02c4751befc42f3c830e62b",
+    "nickname": "justine",
+    "email": "just@anibs.sds.ph",
+    "password_hash": "$2b$12$RLo3cBivKyyvTDFwJ93hHOBAPD/6D8TUaYNaZBcogtU2PTB9YaW8O"
+  },
+  {
+    "id": "citizen-17eb60d419ba444080d41ce664a744b3",
+    "nickname": "Luna",
+    "email": "basut@anibs.sds.ph",
+    "password_hash": "$2b$12$u0vL1zSv6.e/OHwXsj0CFOaN9tSoxocIZvTLCyTzG52Kt7qZ/in5S"
+  },
+  {
+    "id": "citizen-c8253f6f227c412585c5075a7df8c51a",
+    "nickname": "MobileResident",
+    "email": "mobile@anibs.sds.ph",
+    "password_hash": "$2b$12$y8Ue.ePFXCJgHv.AJOSGcOWVGwc2Myci5e5SDw9ef242NVuW/S5ua"
+  }
+]
