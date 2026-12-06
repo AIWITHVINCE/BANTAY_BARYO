@@ -1,0 +1,13 @@
+[build]
+  command = "npm ci --prefix frontend && npm run build --prefix frontend"
+  publish = "frontend/dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+  VITE_NETLIFY_AUTH = "true"
+
+[dev]
+  command = "npm run dev --prefix frontend -- --strictPort"
+  targetPort = 5173
+  publish = "frontend/dist"
+
